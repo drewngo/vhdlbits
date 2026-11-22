@@ -1,12 +1,18 @@
 # 15.13 rv32i_imm_gen
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** immediate formats: the bit-scrambling that makes RISC-V decoders small.
 
 RISC-V keeps the sign bit of every immediate at `instr(31)` and reuses bit
 positions across formats, so the immediate generator is just muxed slices. The
 B and J formats encode multiples of 2, so bit 0 is always 0.
 
-**Coming from Verilog:** Same slices and concatenations.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same slices and concatenations.
+
+</details>
 
 ## Task
 

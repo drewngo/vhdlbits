@@ -1,12 +1,18 @@
 # 11.20 timer_unit
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** a full control unit made of a detector, a shift-in, a counter, and an ack handshake.
 
 Bigger controllers are several small machines in sequence. Write each phase as a
 group of states, and give the datapath (shift register, counters) its own
 registers.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

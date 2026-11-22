@@ -1,5 +1,7 @@
 # 13.5 enum_attributes
 
+*New to these ideas? Start with the [Section 13 lesson](../../lessons/13.md).*
+
 **New concept:** `'pos`, `'val`, `'high`, and `'length` attributes.
 
 Every scalar type comes with attributes:
@@ -18,7 +20,11 @@ n := day_t'pos(WED);          -- 2
 d := day_t'val(4);            -- FRI
 ```
 
-**Coming from Verilog:** No equivalent; Verilog has no enumerated types (SystemVerilog `enum` has `.next()`).
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+No equivalent; Verilog has no enumerated types (SystemVerilog `enum` has `.next()`).
+
+</details>
 
 ## Task
 

@@ -1,10 +1,13 @@
 # 2.6 xnorgate
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** `and`, `or`, and `xor` all have equal precedence, so mixed expressions need parentheses (`a and b or c` is a compile error).
 
-In Verilog `&` binds tighter than `|`. VHDL gives all binary logical operators the
-**same** precedence and refuses to guess, so mixing them without parentheses fails
-to compile:
+In algebra, AND binds tighter than OR, so `a·b + c` means `(a·b) + c`. VHDL
+doesn't follow that convention: all the binary logical operators have the
+**same** precedence, and VHDL refuses to guess, so mixing them without
+parentheses fails to compile:
 
 ```vhdl
 -- f <= a and b or c;      -- error
@@ -14,7 +17,11 @@ f <= (a and b) or c;       -- ok
 A chain of the *same* operator (`a or b or c`) is fine. `nand` and `nor` can't be
 chained at all, because they aren't associative.
 
-**Coming from Verilog:** `a & b | c` relies on precedence. In VHDL you must write the parentheses.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`a & b | c` relies on precedence. In VHDL you must write the parentheses.
+
+</details>
 
 ## Task
 

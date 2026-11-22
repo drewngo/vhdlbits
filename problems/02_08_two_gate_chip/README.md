@@ -1,5 +1,7 @@
 # 2.8 two_gate_chip
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** describing a small real chip (AND-OR pairs, like a 7458).
 
 Real logic chips are a good exercise in naming. Give each intermediate product term
@@ -9,7 +11,11 @@ a signal, then OR them. Several signals of the same type can share one declarati
 signal t1, t2, t3 : std_logic;
 ```
 
-**Coming from Verilog:** `wire t1, t2;` becomes `signal t1, t2 : std_logic;`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`wire t1, t2;` becomes `signal t1, t2 : std_logic;`.
+
+</details>
 
 ## Task
 

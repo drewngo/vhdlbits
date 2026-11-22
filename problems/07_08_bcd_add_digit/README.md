@@ -1,5 +1,7 @@
 # 7.8 bcd_add_digit
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** add-6 correction.
 
 Adding two BCD digits in binary gives 0–19. Results above 9 aren't valid BCD:
@@ -10,7 +12,11 @@ range and producing a decimal carry.
   7 + 5 = 12 = 0b01100 → too big → 12 + 6 = 18 = 0b1_0010 → digit 2, carry 1
 ```
 
-**Coming from Verilog:** Same arithmetic; widen to 5 bits before adding.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same arithmetic; widen to 5 bits before adding.
+
+</details>
 
 ## Task
 

@@ -1,18 +1,27 @@
 # 2.1 wire
 
-**New concept:** `<=` is the concurrent assignment; there is no `assign`.
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
 
-A concurrent signal assignment in the architecture body is a permanent connection.
-Whenever the right-hand side changes, the left-hand side updates.
+**New concept:** `<=` connects a signal to a value: a permanent wire, not a one-time copy.
+
+A signal assignment in the architecture body is a permanent connection, like a
+wire on a circuit board. It isn't executed once: whenever the right-hand side
+changes, the left-hand side follows.
 
 ```vhdl
 led_green <= sensor_ok;
 ```
 
-Output ports can be assigned but (before VHDL-2008) not read. In VHDL-2008 you
-may read an `out` port inside the architecture, which GHDL with `--std=08` allows.
+The arrow points from the source to the destination: `y <= a` means "`y` is
+driven by `a`". You can drive an `out` port and read an `in` port. (VHDL-2008,
+which this site uses, also lets you read back an `out` port inside the
+architecture; older VHDL didn't.)
 
-**Coming from Verilog:** `assign y = a;` becomes `y <= a;`. There is no `assign` keyword. In VHDL `=` is only ever a comparison; variables (Section 5) are assigned with `:=`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`assign y = a;` becomes `y <= a;`. There is no `assign` keyword. In VHDL `=` is only ever a comparison; variables (Section 5) are assigned with `:=`.
+
+</details>
 
 ## Task
 

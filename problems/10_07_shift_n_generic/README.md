@@ -1,11 +1,17 @@
 # 10.7 shift_n_generic
 
+*New to these ideas? Start with the [Section 10 lesson](../../lessons/10.md).*
+
 **New concept:** a generic-width shift register with serial in and out.
 
 With a generic width, write slices in terms of the generic:
 `q(N - 2 downto 0) & sin`.
 
-**Coming from Verilog:** `parameter N` becomes a generic.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`parameter N` becomes a generic.
+
+</details>
 
 ## Task
 

@@ -1,12 +1,18 @@
 # 11.17 arbiter_fixed3
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** fixed-priority arbitration with grant hold.
 
 An arbiter gives a shared resource to one requester at a time. With **grant
 hold**, a requester keeps the grant until it lets go, even if someone with
 higher priority asks in the meantime.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

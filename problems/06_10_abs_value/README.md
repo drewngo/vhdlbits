@@ -1,5 +1,7 @@
 # 6.10 abs_value
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** the edge case at the most negative value.
 
 `abs` is defined for `signed`, but the result has the same width as the input, and
@@ -9,7 +11,11 @@ Read as an **unsigned** number, though, those bits are 128, which is the right a
 So computing the magnitude as `unsigned(abs(x))` works for every input. Checking
 the edge case is a habit worth building whenever you negate.
 
-**Coming from Verilog:** Same wraparound as Verilog's `-x` on 8 bits.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same wraparound as Verilog's `-x` on 8 bits.
+
+</details>
 
 ## Task
 

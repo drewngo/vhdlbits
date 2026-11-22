@@ -1,5 +1,7 @@
 # 6.6 mux256x4
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** computed slice ranges, `din(4*i+3 downto 4*i)`.
 
 Slice bounds can be expressions. With an integer index, a fixed-width field is
@@ -12,7 +14,11 @@ byte_out <= mem_word(8 * k + 7 downto 8 * k);    -- k is an integer
 The *width* of the slice must be constant (here 8), even though its position
 varies. A process with an `integer` variable keeps it readable.
 
-**Coming from Verilog:** `din[sel*4 +: 4]` becomes `din(4*i + 3 downto 4*i)` with `i := to_integer(unsigned(sel))`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`din[sel*4 +: 4]` becomes `din(4*i + 3 downto 4*i)` with `i := to_integer(unsigned(sel))`.
+
+</details>
 
 ## Task
 

@@ -1,27 +1,40 @@
 # 3.15 gray_decode
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** an inherently serial dependency expressed in a loop.
 
-Some outputs depend on the *previous output bit*, not just on inputs. A `for` loop
-inside a combinational process with a **variable** handles that: variables update
-immediately, so each iteration sees the previous one's result.
+So far every output bit could be written down on its own. Here each bit
+depends on the bit computed just before it, which makes a step-by-step recipe
+the clearest description. That's what a **process** is for. The Section 3
+lesson introduces it, and Section 5 covers it fully.
 
 ```vhdl
-process(all)
-  variable acc : std_logic;
+process(all)                       -- re-run whenever any input changes
+  variable acc : std_logic;        -- a scratch value, private to the process
 begin
-  acc := '0';
-  for i in v'high downto 0 loop
-    acc := acc or v(i);
-    seen(i) <= acc;          -- '1' from the highest set bit downward
+  acc := '0';                      -- := updates a variable immediately
+  for i in v'high downto 0 loop    -- steps run top to bottom, in zero time
+    acc := acc or v(i);            -- uses the previous step's acc
+    seen(i) <= acc;                -- '1' from the highest set bit downward
   end loop;
 end process;
 ```
 
-Section 5 covers processes properly; for now, `process(all)` means "re-run whenever
-any input changes" and the loop unrolls into a chain of gates.
+Inside a process, lines run in order like a recipe, and a **variable**
+(assigned with `:=`) takes its new value at once, so each step sees the
+previous step's result. The loop still describes hardware: the tool unrolls it
+into one OR gate per bit, chained together, and `acc` is just the name of the
+wire between one gate and the next. Nothing is stored.
 
-**Coming from Verilog:** It's like an `always @(*)` with a blocking-assignment loop.
+For this problem, the same shape works with a different operation in the
+chain, and the variable holding the running binary bit.
+
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+It's like an `always @(*)` with a blocking-assignment loop.
+
+</details>
 
 ## Task
 

@@ -1,12 +1,18 @@
 # 11.23 wave_puzzle_seq2
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** telling registered outputs from combinational ones in a waveform.
 
 An output that changes only at rising edges is registered. One that also changes
 when an input does, between edges, is (at least partly) combinational: a Mealy
 output.
 
-**Coming from Verilog:** Nothing language-specific here.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Nothing language-specific here.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 8.7 sticky_capture
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** set-dominant registers.
 
 A **sticky** bit sets on an event and stays set until something clears it, like an
@@ -15,7 +17,11 @@ if rising_edge(clk) then
 end if;
 ```
 
-**Coming from Verilog:** Same pattern with `|`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same pattern with `|`.
+
+</details>
 
 ## Task
 

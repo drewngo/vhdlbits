@@ -1,5 +1,7 @@
 # 6.1 unsigned_add
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** `ieee.numeric_std`, converting `slv ↔ unsigned`, `resize`. Never use `std_logic_arith`.
 
 `std_logic_vector` is just a bag of bits: it has no arithmetic. `ieee.numeric_std`
@@ -20,7 +22,11 @@ wide as the wider operand, so to keep a carry you widen an operand *first*.
 You'll see `ieee.std_logic_arith` and `std_logic_unsigned` in old code. They're
 vendor packages, not IEEE standards; don't use them in new designs.
 
-**Coming from Verilog:** Verilog vectors are implicitly unsigned numbers. In VHDL you choose `unsigned` or `signed` explicitly, and widths never grow automatically.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Verilog vectors are implicitly unsigned numbers. In VHDL you choose `unsigned` or `signed` explicitly, and widths never grow automatically.
+
+</details>
 
 ## Task
 

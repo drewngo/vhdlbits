@@ -1,5 +1,7 @@
 # 6.9 integer_range
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** internal `integer range 0 to 99` signals and saturating logic.
 
 An `integer` signal with a range constraint synthesizes to just enough bits, and
@@ -13,7 +15,11 @@ level <= to_integer(unsigned(raw));
 out_v <= std_logic_vector(to_unsigned(level, 4));
 ```
 
-**Coming from Verilog:** No equivalent: Verilog integers are just 32-bit regs. VHDL range-checks them in simulation.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+No equivalent: Verilog integers are just 32-bit regs. VHDL range-checks them in simulation.
+
+</details>
 
 ## Task
 

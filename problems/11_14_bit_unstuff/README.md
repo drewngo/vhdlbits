@@ -1,5 +1,7 @@
 # 11.14 bit_unstuff
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** protocol FSM (HDLC-style bit stuffing).
 
 HDLC marks frame boundaries with the flag `01111110`. To keep that pattern out of
@@ -7,7 +9,11 @@ the data, the sender inserts (*stuffs*) a `0` after every five consecutive `1`s;
 the receiver removes it. Six `1`s in a row can only be a flag, and seven or more
 is an error (or an abort).
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

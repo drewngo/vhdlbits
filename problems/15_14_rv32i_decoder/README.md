@@ -1,12 +1,18 @@
 # 15.14 rv32i_decoder
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** the main control decoder of a single-cycle CPU.
 
 The control decoder turns an opcode into the datapath's control signals. A table
 is the specification; a `case` on the opcode with default assignments is the
 implementation.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

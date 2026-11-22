@@ -1,5 +1,7 @@
 # 8.13 sync2
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** a two-flop synchronizer for a signal from another clock domain.
 
 A signal from another clock domain (or a button) can change right at your clock
@@ -16,7 +18,11 @@ them close.
 In simulation, metastability doesn't exist. The grader only checks the two-cycle
 delay.
 
-**Coming from Verilog:** Same two-flop chain.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same two-flop chain.
+
+</details>
 
 ## Task
 

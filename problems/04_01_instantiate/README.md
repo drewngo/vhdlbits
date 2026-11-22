@@ -1,13 +1,18 @@
 # 4.1 instantiate
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** direct entity instantiation `u0: entity work.mod_a port map (...)` with named association `=>`.
 
-Every problem in this section ships one or more modules in `provided/`. The grader
-compiles them into the same library as your design, so you can use them without
-editing them.
+Every problem in this section ships one or more ready-made designs in
+`provided/`. The grader compiles them alongside yours, so you can use them
+without editing them.
 
-A **direct entity instantiation** names the library (`work` is your own design
-library), the entity, and how each of its ports connects:
+Using one is like placing a chip on a circuit board: you put down a copy, give
+it a reference name, and connect each of its pins to one of your wires. That's
+a **direct entity instantiation**. It names the library (`work` holds your
+designs and the provided ones), the entity, and how each of its ports
+connects:
 
 ```vhdl
 u_inv: entity work.inverter
@@ -20,7 +25,11 @@ u_inv: entity work.inverter
 Every instance needs a label (`u_inv` above). The arrow points from the
 sub-module's port name to the signal it connects to, regardless of direction.
 
-**Coming from Verilog:** `mod_a u0 (.in1(a), .in2(b), .o(y));` becomes `u0: entity work.mod_a port map (in1 => a, in2 => b, o => y);`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`mod_a u0 (.in1(a), .in2(b), .o(y));` becomes `u0: entity work.mod_a port map (in1 => a, in2 => b, o => y);`.
+
+</details>
 
 ## Task
 

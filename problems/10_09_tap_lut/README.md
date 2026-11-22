@@ -1,5 +1,7 @@
 # 10.9 tap_lut
 
+*New to these ideas? Start with the [Section 10 lesson](../../lessons/10.md).*
+
 **New concept:** a shift register plus a read mux behaves like a LUT (this is how SRL primitives work).
 
 Xilinx FPGAs can configure a LUT as a 16- or 32-bit shift register with an
@@ -7,7 +9,11 @@ addressable output (SRL16/SRL32). Describe exactly that and synthesis maps it to
 one LUT instead of a chain of flip-flops: a shift register with no reset plus a
 mux.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

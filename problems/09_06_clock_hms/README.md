@@ -1,5 +1,7 @@
 # 9.6 clock_hms
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** chained counters with different moduli.
 
 A clock is a chain of BCD counters with different wrap points: seconds and
@@ -9,7 +11,11 @@ ones/tens pair, and the carries chain all the way up.
 Hours are the tricky field: the tens digit wraps at 2, but the ones digit then
 wraps at 3 instead of 9.
 
-**Coming from Verilog:** Same structure.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same structure.
+
+</details>
 
 ## Task
 

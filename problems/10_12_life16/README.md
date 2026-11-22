@@ -1,5 +1,7 @@
 # 10.12 life16
 
+*New to these ideas? Start with the [Section 10 lesson](../../lessons/10.md).*
+
 **New concept:** 2-D indexing on a flattened vector; generate loops over two dimensions.
 
 A 2-D grid flattened into a vector is indexed as `row * WIDTH + col`. With
@@ -8,7 +10,11 @@ wraparound (a torus), neighbour coordinates are taken `mod` the grid size.
 Nested `for` loops in a clocked process (or nested `for ... generate`) visit every
 cell. Count each cell's live neighbours with a variable, then apply the rule.
 
-**Coming from Verilog:** Same indexing; `%` is `mod`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same indexing; `%` is `mod`.
+
+</details>
 
 ## Task
 

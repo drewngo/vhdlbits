@@ -1,5 +1,7 @@
 # 3.17 rv_rtype_pack
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** concatenation to build a field-packed word.
 
 Packing is the reverse of slicing: concatenate the fields in MSB-to-LSB order. The
@@ -10,7 +12,11 @@ R-type layout:
 [ funct7 ][ rs2 ][ rs1 ][funct3][ rd ][ opcode ]
 ```
 
-**Coming from Verilog:** `{funct7, rs2, rs1, funct3, rd, opcode}` becomes a chain of `&`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`{funct7, rs2, rs1, funct3, rd, opcode}` becomes a chain of `&`.
+
+</details>
 
 ## Task
 

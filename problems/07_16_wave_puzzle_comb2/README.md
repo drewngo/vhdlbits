@@ -1,11 +1,17 @@
 # 7.16 wave_puzzle_comb2
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** reverse-engineering a 4-input function.
 
 Same idea with four inputs. Look for structure: is `q` sometimes just a copy or the
 inverse of one input?
 
-**Coming from Verilog:** Nothing language-specific here.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Nothing language-specific here.
+
+</details>
 
 ## Task
 

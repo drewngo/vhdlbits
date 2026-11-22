@@ -1,5 +1,7 @@
 # 4.13 own_generic
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** writing (not just using) a generic entity.
 
 Your own entity can have generics. Inside the architecture, generics are constants,
@@ -14,7 +16,11 @@ entity pad is
 Write the body without assuming any particular `W`: use `W` itself or attributes
 like `din'high`.
 
-**Coming from Verilog:** `parameter W = 6` becomes `generic (W : positive := 6)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`parameter W = 6` becomes `generic (W : positive := 6)`.
+
+</details>
 
 ## Task
 

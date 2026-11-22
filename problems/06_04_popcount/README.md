@@ -1,5 +1,7 @@
 # 6.4 popcount
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** a `variable` counter inside a combinational process with a `for` loop.
 
 A variable can be an `integer` or `unsigned` counter that a loop increments. Each
@@ -19,7 +21,11 @@ end process;
 
 `unsigned + integer` is defined in `numeric_std`, so `n + 1` works.
 
-**Coming from Verilog:** Same as a `for` loop in `always @(*)` with a blocking counter.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as a `for` loop in `always @(*)` with a blocking counter.
+
+</details>
 
 ## Task
 

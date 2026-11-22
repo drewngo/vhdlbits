@@ -1,9 +1,15 @@
 # 4.8 generate_adder
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** `for ... generate` with instances and a carry array signal.
 
-A `for ... generate` can create instances too. Carries between stages are easiest
-to handle as a vector one bit longer than the adder, so that stage `i` reads
+In Section 3, `for ... generate` stamped out copies of simple assignments. It
+can stamp out copies of **instances** too, which is how long regular structures
+like ripple-carry adders are built.
+
+Each stage needs the carry from the stage below it. The easiest way to wire that
+up is a carry vector one bit longer than the adder, so that stage `i` reads
 `c(i)` and writes `c(i+1)`:
 
 ```vhdl
@@ -15,7 +21,20 @@ g: for i in 0 to 3 generate
 end generate g;
 ```
 
-**Coming from Verilog:** Same as a `genvar` loop containing an instance.
+Written out, that's four instances in a chain:
+
+```
+c(4) <-[cell 3]<- c(3) <-[cell 2]<- c(2) <-[cell 1]<- c(1) <-[cell 0]<- c(0) = carry_in
+```
+
+Stage 0 reads `c(0)`, which you drive from the carry input; every other stage
+reads the carry written by the stage below. No special case is needed.
+
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as a `genvar` loop containing an instance.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 14.5 tb_counter
 
+*New to these ideas? Start with the [Section 14 lesson](../../lessons/14.md).*
+
 **New concept:** a clocked self-checking testbench with a reference model in the testbench.
 
 For sequential designs, keep a **reference model** in the testbench: a variable
@@ -15,7 +17,11 @@ it must not report any `error` or `failure`, and once with each of several buggy
 *mutants* of the design, where it must report at least one. Mutants your testbench
 doesn't catch are listed as SURVIVED.
 
-**Coming from Verilog:** Same idea as a scoreboard in a Verilog testbench.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same idea as a scoreboard in a Verilog testbench.
+
+</details>
 
 ## Task
 

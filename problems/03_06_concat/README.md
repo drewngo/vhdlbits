@@ -1,5 +1,7 @@
 # 3.6 concat
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** `&` concatenation to build a value, then slices to break it apart.
 
 `&` joins vectors and bits into a longer vector, left operand first (MSB side):
@@ -10,7 +12,11 @@ word <= "10" & addr & '0';     -- 2 + 5 + 1 = 8 bits when addr is 5 bits
 
 Lengths have to add up exactly to the target width.
 
-**Coming from Verilog:** `{a, b}` becomes `a & b`. There's no replication `{4{x}}` operator; see 3.9.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`{a, b}` becomes `a & b`. There's no replication `{4{x}}` operator; see 3.9.
+
+</details>
 
 ## Task
 

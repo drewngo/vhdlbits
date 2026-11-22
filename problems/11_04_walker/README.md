@@ -1,11 +1,17 @@
 # 11.4 walker
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** states with priorities between inputs.
 
 When several inputs can trigger transitions at once, write the priority into the
 order of the `if`/`elsif` chain, and handle the "both" case explicitly first.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

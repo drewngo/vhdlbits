@@ -1,5 +1,7 @@
 # 8.3 dff8_async_reset
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** async reset in the sensitivity list, `if reset = '1' then ... elsif rising_edge(clk)`.
 
 An **asynchronous** reset acts immediately, without waiting for a clock edge. It
@@ -19,7 +21,11 @@ end process;
 The grader compares outputs in the middle of each cycle too, so a synchronous
 implementation fails here: its output only clears at the next edge.
 
-**Coming from Verilog:** `always @(posedge clk or posedge areset)` becomes `process(clk, areset)` with the reset tested first.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`always @(posedge clk or posedge areset)` becomes `process(clk, areset)` with the reset tested first.
+
+</details>
 
 ## Task
 

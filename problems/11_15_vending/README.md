@@ -1,11 +1,17 @@
 # 11.15 vending
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** an FSM whose states are amounts.
 
 When the states represent an accumulated quantity, name them after the quantity
 (`C0`, `C5`, `C10`). The transitions then read like arithmetic.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

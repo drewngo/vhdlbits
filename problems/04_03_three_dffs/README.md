@@ -1,5 +1,7 @@
 # 4.3 three_dffs
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** instantiating several copies with internal signals between them.
 
 Connect instances to each other through internal signals. Each instance needs its
@@ -15,7 +17,11 @@ u_b: entity work.buf port map (i => s1, o => z);
 Since the provided flip-flops have no reset, their outputs start as `'U'` in
 simulation. The grader treats `'U'` on both sides as a match, so that's fine here.
 
-**Coming from Verilog:** Same as wiring Verilog instances with `wire`s, but the nets are `signal`s declared before `begin`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as wiring Verilog instances with `wire`s, but the nets are `signal`s declared before `begin`.
+
+</details>
 
 ## Task
 

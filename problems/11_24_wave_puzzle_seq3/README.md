@@ -1,11 +1,17 @@
 # 11.24 wave_puzzle_seq3
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** reverse-engineering a counter from a waveform.
 
 Bus values in a waveform are often counts. Look at how the value moves from edge to
 edge, and pay attention to what happens at the ends of its range.
 
-**Coming from Verilog:** Nothing language-specific here.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Nothing language-specific here.
+
+</details>
 
 ## Task
 

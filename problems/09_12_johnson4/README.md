@@ -1,12 +1,18 @@
 # 9.12 johnson4
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** a twisted-ring counter.
 
 A **Johnson counter** is a shift register whose input is the inverted last bit.
 An n-bit Johnson counter cycles through 2n states, and every step changes exactly
 one bit, so decoding any state needs only a 2-input gate.
 
-**Coming from Verilog:** `q <= {q[2:0], ~q[3]};`
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`q <= {q[2:0], ~q[3]};`
+
+</details>
 
 ## Task
 

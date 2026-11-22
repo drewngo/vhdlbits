@@ -1,12 +1,18 @@
 # 2.11 mux2_gates
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** a mux built only from gates, no `when`.
 
 A 2-to-1 mux is an AND-OR structure: each data input is gated by the select (or its
 inverse), and the two products are ORed. Later you'll write muxes with `when` and
 `case`, but it helps to see the gates once.
 
-**Coming from Verilog:** No `? :` operator for now; build it from `and`/`or`/`not`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+No `? :` operator for now; build it from `and`/`or`/`not`.
+
+</details>
 
 ## Task
 

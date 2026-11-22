@@ -1,5 +1,7 @@
 # 6.3 signed_overflow
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** two's-complement overflow detection.
 
 Adding two `signed` values of the same width wraps around silently. Overflow
@@ -12,7 +14,11 @@ of the wide result disagree.)
 wrapped <= (x(7) and z(7) and not r(7)) or (not x(7) and not z(7) and r(7));
 ```
 
-**Coming from Verilog:** Same rule as in Verilog; here `+` on two 8-bit `signed` gives an 8-bit result.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same rule as in Verilog; here `+` on two 8-bit `signed` gives an 8-bit result.
+
+</details>
 
 ## Task
 

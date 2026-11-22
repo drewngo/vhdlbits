@@ -1,10 +1,16 @@
 # 9.8 updown
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** two directions of wraparound.
 
 `unsigned` wraps both ways: `"00000000" - 1` is `"11111111"`.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

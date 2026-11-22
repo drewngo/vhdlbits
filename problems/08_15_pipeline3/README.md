@@ -1,5 +1,7 @@
 # 8.15 pipeline3
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** pipeline registers and latency.
 
 A pipeline splits a long combinational path with registers so the clock can run
@@ -14,7 +16,11 @@ if rising_edge(clk) then
 end if;
 ```
 
-**Coming from Verilog:** Same idea; the multiplication width rules from 6.11 apply.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same idea; the multiplication width rules from 6.11 apply.
+
+</details>
 
 ## Task
 

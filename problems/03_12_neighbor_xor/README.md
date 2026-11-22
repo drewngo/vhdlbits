@@ -1,10 +1,14 @@
 # 3.12 neighbor_xor
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** index arithmetic with wraparound in a generate loop.
 
-Generate indices are integers, so the usual integer operators work: `+`, `-`, `*`,
-`mod`, `rem`. `mod` always returns a result with the sign of the divisor, which
-makes it the right choice for wraparound:
+Generate indices are integers, so the usual integer operators work: `+`, `-`,
+`*`, and `mod` (the remainder after division). `mod` is the tool for
+wraparound: `(i + 1) mod 8` equals `i + 1` for `i` from 0 to 6, and wraps to
+`0` when `i = 7`. Without it, the last copy would index a bit that doesn't
+exist.
 
 ```vhdl
 g: for i in 0 to 7 generate
@@ -12,7 +16,11 @@ g: for i in 0 to 7 generate
 end generate g;
 ```
 
-**Coming from Verilog:** Same idea as a `genvar` loop; `%` is `mod` (or `rem`).
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same idea as a `genvar` loop; `%` is `mod` (or `rem`).
+
+</details>
 
 ## Task
 

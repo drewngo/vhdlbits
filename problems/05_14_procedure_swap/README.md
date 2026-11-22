@@ -1,5 +1,7 @@
 # 5.14 procedure_swap
 
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
 **New concept:** a `procedure` with `out`/`inout` parameters inside a process.
 
 A **procedure** is a subprogram that returns results through `out` or `inout`
@@ -20,7 +22,11 @@ begin
 end process;
 ```
 
-**Coming from Verilog:** Closest to a Verilog `task` with output arguments.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Closest to a Verilog `task` with output arguments.
+
+</details>
 
 ## Task
 

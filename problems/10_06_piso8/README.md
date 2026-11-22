@@ -1,11 +1,17 @@
 # 10.6 piso8
 
+*New to these ideas? Start with the [Section 10 lesson](../../lessons/10.md).*
+
 **New concept:** parallel-in serial-out with busy.
 
 Parallel-in, serial-out: capture a word, then shift it out one bit per cycle while
 flagging `busy`. A `busy` output lets the producer know when it may load again.
 
-**Coming from Verilog:** Same structure.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same structure.
+
+</details>
 
 ## Task
 

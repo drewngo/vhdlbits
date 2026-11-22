@@ -1,5 +1,7 @@
 # 3.16 rv_itype_fields
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** slicing a real instruction format.
 
 RISC-V instructions are fixed 32-bit words with fields at fixed positions. Decoding
@@ -12,7 +14,11 @@ them is pure slicing. The I-type format:
 
 The immediate is a 12-bit two's-complement value and is sign-extended to 32 bits.
 
-**Coming from Verilog:** Same field extraction, with `downto` slices and aggregate-based sign extension.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same field extraction, with `downto` slices and aggregate-based sign extension.
+
+</details>
 
 ## Task
 

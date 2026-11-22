@@ -1,5 +1,7 @@
 # 7.5 seven_seg
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** lookup tables via `case` or a constant array.
 
 A lookup table is a `case` with one row per input value, or a constant array
@@ -26,7 +28,11 @@ The seven segments of a display are named `a` to `g`:
 
 Many boards (Nexys, Basys) drive segments **active-low**: `'0'` lights a segment.
 
-**Coming from Verilog:** A `case` in `always @(*)`, or a `localparam` array. VHDL needs an array `type` declaration first.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+A `case` in `always @(*)`, or a `localparam` array. VHDL needs an array `type` declaration first.
+
+</details>
 
 ## Task
 

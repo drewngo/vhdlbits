@@ -1,9 +1,12 @@
 # 3.9 pattern_fill
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** building a vector by repeated concatenation or a generate loop.
 
-Without a replication operator, short repeats are just written out with `&`, and
-longer ones use a generate loop over slices:
+VHDL has no "repeat this pattern N times" operator. Short repeats are just
+written out with `&`. Longer ones use a generate where each copy drives one
+*slice* of the output, with the slice's bounds computed from `i`:
 
 ```vhdl
 g: for i in 0 to 7 generate
@@ -11,7 +14,15 @@ g: for i in 0 to 7 generate
 end generate g;
 ```
 
-**Coming from Verilog:** `{4{pat}}` has no direct equivalent.
+Copy `i = 0` drives bits `1 downto 0`, copy `i = 1` drives `3 downto 2`, and
+so on up to `i = 7`, which drives `15 downto 14`. Together the copies cover all
+16 bits exactly once.
+
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`{4{pat}}` has no direct equivalent.
+
+</details>
 
 ## Task
 

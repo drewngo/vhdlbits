@@ -1,5 +1,7 @@
 # 6.2 signed_compare
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** the same bits compare differently as `signed` vs. `unsigned`.
 
 `x"FF"` is 255 as `unsigned` and −1 as `signed`. Comparisons use the type you
@@ -12,7 +14,11 @@ neg_bigger <= '1' when signed(p) > signed(q) else '0';
 The result of a comparison is a `boolean`, so turn it into `std_logic` with
 `when ... else`.
 
-**Coming from Verilog:** In Verilog, a comparison is signed only if *both* operands are declared `signed`. In VHDL the operand types decide, and mixing `signed` with `unsigned` is a compile error.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+In Verilog, a comparison is signed only if *both* operands are declared `signed`. In VHDL the operand types decide, and mixing `signed` with `unsigned` is a compile error.
+
+</details>
 
 ## Task
 

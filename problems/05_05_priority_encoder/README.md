@@ -1,6 +1,8 @@
 # 5.5 priority_encoder
 
-**New concept:** VHDL-2008 matching case `case? ... is` with `'-'` don't-cares. This replaces Verilog's `casez`.
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
+**New concept:** VHDL-2008 matching case `case? ... is`, where `'-'` in a choice matches either bit value.
 
 In a normal `case`, `'-'` is just another literal value. The VHDL-2008 **matching
 case**, `case?`, treats `'-'` in a choice as "matches anything":
@@ -17,7 +19,11 @@ end case?;
 Choices are checked as a set, not in order, so they must not overlap. Write them
 so that each input pattern matches exactly one choice.
 
-**Coming from Verilog:** `casez` with `?` becomes `case?` with `'-'`. Unlike `casez`, overlapping choices are an error, not a priority list.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`casez` with `?` becomes `case?` with `'-'`. Unlike `casez`, overlapping choices are an error, not a priority list.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 11.7 uart_rx_byte
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** framing FSM with a datapath.
 
 Real protocols combine an FSM (where am I in the frame?) with a datapath (a shift
@@ -9,7 +11,11 @@ the state.
 The line `rxd` idles at `'1'` and carries one bit per clock (no oversampling): sample
 it once at every rising edge.
 
-**Coming from Verilog:** Same structure.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same structure.
+
+</details>
 
 ## Task
 

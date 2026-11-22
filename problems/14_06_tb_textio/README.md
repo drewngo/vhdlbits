@@ -1,5 +1,7 @@
 # 14.6 tb_textio
 
+*New to these ideas? Start with the [Section 14 lesson](../../lessons/14.md).*
+
 **New concept:** `std.textio` / `ieee.std_logic_textio`, reading vectors from a file.
 
 Test vectors often come from a file produced by a reference model. `std.textio`
@@ -29,7 +31,11 @@ it must not report any `error` or `failure`, and once with each of several buggy
 *mutants* of the design, where it must report at least one. Mutants your testbench
 doesn't catch are listed as SURVIVED.
 
-**Coming from Verilog:** `$readmemh` / `$fscanf` become `textio` calls.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`$readmemh` / `$fscanf` become `textio` calls.
+
+</details>
 
 ## Task
 

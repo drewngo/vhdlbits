@@ -92,6 +92,8 @@ class Handler(BaseHTTPRequestHandler):
                  "status": prog.get(p["id"], "")}
                 for p in check.load_problems()
             ])
+        elif self.path == "/api/lessons":
+            self.send_json(check.load_lessons())
         elif self.path.startswith("/api/problem/"):
             p = self.problem(self.path.rsplit("/", 1)[1])
             if p:

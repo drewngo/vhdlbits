@@ -1,5 +1,7 @@
 # 9.3 count_en_tc
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** enable + terminal-count output.
 
 A **terminal count** output tells the next counter in a chain "I'm about to wrap".
@@ -12,7 +14,11 @@ carry_out <= '1' when cnt = 15 and step = '1' else '0';
 
 That's a combinational output from the register and the current input.
 
-**Coming from Verilog:** `assign tc = (q == 8'hFF) && en;`
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`assign tc = (q == 8'hFF) && en;`
+
+</details>
 
 ## Task
 

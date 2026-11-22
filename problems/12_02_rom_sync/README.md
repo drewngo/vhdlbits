@@ -1,12 +1,18 @@
 # 12.2 rom_sync
 
+*New to these ideas? Start with the [Section 12 lesson](../../lessons/12.md).*
+
 **New concept:** registered ROM read: the style that maps to block RAM.
 
 FPGA block RAMs have a registered read port: you present the address before the
 clock edge and get the data after it. Describing the ROM with a registered output
 lets synthesis map it into a block RAM instead of LUTs.
 
-**Coming from Verilog:** Same as reading a `reg` array inside `always @(posedge clk)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as reading a `reg` array inside `always @(posedge clk)`.
+
+</details>
 
 ## Task
 

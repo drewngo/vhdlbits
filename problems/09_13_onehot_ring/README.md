@@ -1,11 +1,17 @@
 # 9.13 onehot_ring
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** a rotating one-hot token.
 
 A ring counter rotates a single `'1'` around a register: each state is already
 one-hot decoded, which makes it handy for sequencing.
 
-**Coming from Verilog:** `q <= {q[6:0], q[7]};`
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`q <= {q[6:0], q[7]};`
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 5.13 local_function
 
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
 **New concept:** declaring a `function` in the architecture's declarative region.
 
 A function computes a value from its parameters. It can be declared where signals
@@ -20,7 +22,11 @@ end function;
 Use `v'range` inside, never fixed indices; a slice passed in might be
 `(15 downto 8)`.
 
-**Coming from Verilog:** Like a Verilog `function`, but parameters can be unconstrained arrays.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Like a Verilog `function`, but parameters can be unconstrained arrays.
+
+</details>
 
 ## Task
 

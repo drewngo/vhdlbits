@@ -1,11 +1,17 @@
 # 11.19 detect_then_enable
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** chaining a detector FSM with a fixed-length action.
 
 A common structure: an FSM hunts for a trigger, performs a fixed-length action,
 then starts hunting again. During the action the input is ignored.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 8.5 rise_detect
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** remembering the previous input.
 
 An edge detector compares the input with a registered copy of itself:
@@ -14,7 +16,11 @@ end if;
 Because `btn_d` is a signal, reading it in the same process gives the old value,
 which is exactly what an edge detector needs.
 
-**Coming from Verilog:** Same as two nonblocking assignments in one `always @(posedge clk)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as two nonblocking assignments in one `always @(posedge clk)`.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 2.14 garage_light
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** combining conditions with an override.
 
 An override that forces an output off is an AND with the override's inverse,
@@ -9,7 +11,11 @@ applied last:
 heater <= (cold and occupied) and not window_open;
 ```
 
-**Coming from Verilog:** Precedence again: write every grouping explicitly.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Precedence again: write every grouping explicitly.
+
+</details>
 
 ## Task
 

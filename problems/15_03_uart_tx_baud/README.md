@@ -1,12 +1,18 @@
 # 15.3 uart_tx_baud
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** a generic baud-rate divider.
 
 Real UARTs run much slower than the clock. A counter that wraps every
 `CLKS_PER_BIT` cycles produces the bit-time tick, and the 15.2 logic only advances
 on that tick.
 
-**Coming from Verilog:** `parameter CLKS_PER_BIT` becomes a generic.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`parameter CLKS_PER_BIT` becomes a generic.
+
+</details>
 
 ## Task
 

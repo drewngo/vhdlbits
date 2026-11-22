@@ -1,12 +1,18 @@
 # 7.18 odd_parity9
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** generating and checking a parity bit.
 
 With **odd** parity, the parity bit is chosen so that the data bits plus the
 parity bit contain an odd number of 1s. A receiver checks the whole word: an even
 count means a bit flipped somewhere.
 
-**Coming from Verilog:** `~^data` is `not (xor data)` (VHDL-2008 also has `xnor data`).
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`~^data` is `not (xor data)` (VHDL-2008 also has `xnor data`).
+
+</details>
 
 ## Task
 

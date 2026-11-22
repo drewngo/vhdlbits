@@ -1,5 +1,7 @@
 # 2.7 internal_signals
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** declaring `signal`s between `architecture` and `begin`.
 
 Internal nets are `signal`s. They are declared in the architecture's declarative
@@ -18,7 +20,11 @@ end architecture rtl;
 Every signal must have exactly one driver (one assignment statement) unless it is
 a resolved bus. More on that in 2.15.
 
-**Coming from Verilog:** A `wire` declaration becomes a `signal` declaration, and it goes in a fixed place: before `begin`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+A `wire` declaration becomes a `signal` declaration, and it goes in a fixed place: before `begin`.
+
+</details>
 
 ## Task
 

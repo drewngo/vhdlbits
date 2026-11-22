@@ -1,11 +1,17 @@
 # 2.12 majority3
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** sum-of-products for a voting function.
 
 A majority voter is common in fault-tolerant designs (triple modular redundancy).
 Write the output as a sum of products: one term per pair of inputs.
 
-**Coming from Verilog:** `(a&b)|(b&c)|(a&c)` needs explicit parentheses around every product.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`(a&b)|(b&c)|(a&c)` needs explicit parentheses around every product.
+
+</details>
 
 ## Task
 

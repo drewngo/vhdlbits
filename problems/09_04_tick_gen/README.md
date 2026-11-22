@@ -1,5 +1,7 @@
 # 9.4 tick_gen
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** clock-enable pulse generation (the right way to get a slow clock).
 
 To run part of a design slower, don't divide the clock: generate a one-cycle
@@ -8,7 +10,11 @@ keeps the design in one clock domain.
 
 A free-running modulo-N counter gives one pulse per N cycles.
 
-**Coming from Verilog:** Same technique. Avoid `always @(posedge slow_clk)` with a derived clock.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same technique. Avoid `always @(posedge slow_clk)` with a derived clock.
+
+</details>
 
 ## Task
 

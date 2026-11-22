@@ -1,12 +1,18 @@
 # 11.6 debounce
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** counter inside an FSM.
 
 Mechanical switches bounce for milliseconds. A debouncer only accepts a new level
 after it has been stable for a while. A small counter does the timing; it
 restarts whenever the input agrees with the current output.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

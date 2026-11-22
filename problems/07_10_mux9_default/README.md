@@ -1,5 +1,7 @@
 # 7.10 mux9_default
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** `when others` producing a non-zero default.
 
 `when others` doesn't have to output zero. Here it covers seven unused select
@@ -7,7 +9,11 @@ codes at once.
 
 `(others => '1')` is a convenient all-ones value whose width comes from the target.
 
-**Coming from Verilog:** `default: y = '1;` (SystemVerilog fill) becomes `when others => y <= (others => '1');`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`default: y = '1;` (SystemVerilog fill) becomes `when others => y <= (others => '1');`.
+
+</details>
 
 ## Task
 

@@ -1,12 +1,18 @@
 # 7.13 sop_and_pos
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** two forms of the same function.
 
 A **sum of products** (SOP) groups the 1s on a K-map; a **product of sums** (POS)
 groups the 0s and writes each group as an OR term, then ANDs them. Both describe
 the same function, and for some functions one form is much smaller than the other.
 
-**Coming from Verilog:** Same exercise.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same exercise.
+
+</details>
 
 ## Task
 

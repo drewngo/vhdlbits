@@ -1,5 +1,7 @@
 # 3.18 literals
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** bit-string literals `x"A5"`, `b"1010"`, `o"17"`, and VHDL-2008 sized literals `12x"ABC"`.
 
 Vector constants can be written in several bases:
@@ -17,7 +19,11 @@ The literal's length must match whatever it's compared with or assigned to.
 `(others => '1')` is the width-independent way to write all ones, but it can't be
 used directly as a comparison operand because its width is unknown there.
 
-**Coming from Verilog:** `8'hA5` becomes `x"A5"`, and `12'hABC` becomes `12x"ABC"`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`8'hA5` becomes `x"A5"`, and `12'hABC` becomes `12x"ABC"`.
+
+</details>
 
 ## Task
 

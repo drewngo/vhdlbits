@@ -1,5 +1,7 @@
 # 4.10 component_decl
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** the older `component` declaration style, which is still common in legacy and vendor code.
 
 Before direct entity instantiation (VHDL-93), every sub-module had to be declared as
@@ -20,7 +22,11 @@ You'll see this in vendor IP wrappers (where the entity may be a black box at
 compile time) and older code bases. The binding to the entity happens at
 elaboration by matching names.
 
-**Coming from Verilog:** Verilog never needed this; it's closest to an `extern` declaration.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Verilog never needed this; it's closest to an `extern` declaration.
+
+</details>
 
 ## Task
 

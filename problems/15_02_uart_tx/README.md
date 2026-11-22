@@ -1,11 +1,17 @@
 # 15.2 uart_tx
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** a serial transmitter: shift register plus bit counter.
 
 The transmit side of 11.7: load a frame, shift it out one bit per clock, and tell
 the producer when you're busy.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

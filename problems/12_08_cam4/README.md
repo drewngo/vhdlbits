@@ -1,12 +1,18 @@
 # 12.8 cam4
 
+*New to these ideas? Start with the [Section 12 lesson](../../lessons/12.md).*
+
 **New concept:** content-addressable lookup.
 
 A **CAM** answers "where is this value?" instead of "what is at this address?".
 Every entry compares against the key in parallel, and a priority encoder picks a
 match. Caches, TLBs and network lookups use them.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

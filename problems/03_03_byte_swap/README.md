@@ -1,5 +1,7 @@
 # 3.3 byte_swap
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** assigning to slices of an output.
 
 A slice can also be the *target* of an assignment, which is handy when building an
@@ -10,7 +12,11 @@ pkt(15 downto 8) <= header;
 pkt(7 downto 0)  <= payload;
 ```
 
-**Coming from Verilog:** Same as `assign y[15:8] = ...;`, without `assign`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as `assign y[15:8] = ...;`, without `assign`.
+
+</details>
 
 ## Task
 

@@ -1,11 +1,17 @@
 # 7.15 wave_puzzle_comb1
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** reverse-engineering logic from a waveform.
 
 Sometimes all you have is a simulation trace. Collect the samples into a truth
 table (sort them by input), then minimize as usual.
 
-**Coming from Verilog:** Nothing language-specific here.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Nothing language-specific here.
+
+</details>
 
 ## Task
 

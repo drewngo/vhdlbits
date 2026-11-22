@@ -1,11 +1,17 @@
 # 11.16 traffic_light
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** FSM with an internal timer.
 
 Many FSMs stay in a state for a fixed time. A timer that restarts on every state
 change keeps the timing logic out of the state type.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 6.7 resize_signed
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** `resize` on `signed` does sign extension, on `unsigned` it zero-extends, and narrowing truncates.
 
 `resize(x, n)` picks its behavior from the type of `x`:
@@ -13,7 +15,11 @@ When narrowing, `resize` on `unsigned` keeps the low bits. On `signed` it keeps 
 sign bit **and** the low bits, which is rarely what you want. To truncate, take a
 slice instead.
 
-**Coming from Verilog:** `{{8{x[7]}}, x}` becomes `resize(signed(x), 16)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`{{8{x[7]}}, x}` becomes `resize(signed(x), 16)`.
+
+</details>
 
 ## Task
 

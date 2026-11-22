@@ -1,5 +1,7 @@
 # 4.4 tap_select
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** instances plus a `case`/`with-select` mux.
 
 A **selected signal assignment** is a concurrent mux:
@@ -16,7 +18,11 @@ The choices must cover every possible value of the selector, which for a
 `std_logic_vector` includes the nine-valued combinations, hence `when others`.
 Section 5 covers this in detail.
 
-**Coming from Verilog:** A `case` inside `always @(*)` or a chain of `? :`. Here a concurrent `with ... select` does the job without a process.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+A `case` inside `always @(*)` or a chain of `? :`. Here a concurrent `with ... select` does the job without a process.
+
+</details>
 
 ## Task
 

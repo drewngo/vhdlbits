@@ -50,6 +50,14 @@
   #nav .mark.pass { color: var(--pass); }
   #nav .mark.fail { color: var(--fail); }
   #nav .num { color: var(--muted); min-width: 2.6em; }
+  #nav a.lesson { color: var(--accent); }
+  #nav a.lesson .mark { color: var(--accent); }
+  body.lesson-mode .work { display: none !important; }
+  #readme blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid var(--accent); background: var(--panel); border-radius: 0 6px 6px 0; }
+  #readme blockquote p { margin: 6px 0; }
+  #readme details.verilog { border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; }
+  #readme details.verilog[open] { padding-bottom: 8px; }
+  #readme > p:first-of-type em a { font-style: normal; }
   main { overflow-y: auto; padding: 20px 28px 60px; }
   #content { max-width: 980px; }
   #readme h1 { font-size: 22px; margin-top: 0; }
@@ -62,7 +70,9 @@
   #readme details { margin: 6px 0; }
   #readme img { display: block; max-width: 100%; height: auto; margin: 12px 0; }
   #readme summary { cursor: pointer; color: var(--accent); }
-  #readme h2:last-of-type, #readme h2:last-of-type + pre { display: none; } /* "## Check" section */
+  body:not(.lesson-mode) #readme h2:last-of-type, body:not(.lesson-mode) #readme h2:last-of-type + pre { display: none; } /* "## Check" section */
+  #readme h3 { font-size: 15px; margin-top: 18px; }
+  #readme a { color: var(--accent); }
   .tabs { display: flex; gap: 4px; margin-top: 18px; }
   .tabs button { border: 1px solid var(--border); border-bottom: none; background: var(--panel); color: var(--text);
                  padding: 4px 12px; border-radius: 6px 6px 0 0; cursor: pointer; font: inherit; font-size: 13px; }
@@ -141,22 +151,22 @@
 <main>
   <div id="content">
     <div id="readme">Loading…</div>
-    <div class="tabs" id="tabs"></div>
-    <div id="editor-wrap"></div>
+    <div class="tabs work" id="tabs"></div>
+    <div id="editor-wrap" class="work"></div>
     <div class="actions">
-      <button class="primary" id="submit">Submit</button>
-      <button id="save">Save</button>
-      <button id="load-solution" title="Load the code from your last passing submission">Load last solution</button>
-      <button id="load-draft" title="Load the code you last saved or submitted">Load last attempt</button>
-      <button id="reset" title="Back to the starter code">Reset</button>
-      <span class="hint" id="status-hint">⌘/Ctrl + Enter to submit</span>
+      <button class="primary work" id="submit">Submit</button>
+      <button id="save" class="work">Save</button>
+      <button id="load-solution" class="work" title="Load the code from your last passing submission">Load last solution</button>
+      <button id="load-draft" class="work" title="Load the code you last saved or submitted">Load last attempt</button>
+      <button id="reset" class="work" title="Back to the starter code">Reset</button>
+      <span class="hint work" id="status-hint">⌘/Ctrl + Enter to submit</span>
       <span class="spacer"></span>
       <button id="prev">← Prev</button>
       <button id="next">Next →</button>
     </div>
-    <div id="turnstile"></div>
-    <div id="result"><div class="verdict"></div><pre></pre><div id="wave"></div></div>
-    <details id="reference">
+    <div id="turnstile" class="work"></div>
+    <div id="result" class="work"><div class="verdict"></div><pre></pre><div id="wave"></div></div>
+    <details id="reference" class="work">
       <summary>Reference solution <span class="hint">unlocked by solving this problem</span></summary>
       <div id="reference-code"></div>
     </details>
@@ -165,6 +175,8 @@
 <script>
 const $ = (id) => document.getElementById(id);
 let problems = [];
+let lessons = {};          // section number -> {section, title, markdown}
+let pages = [];            // reading order: each section's lesson, then its problems
 let current = null;        // {id, files: [{name, text, starter, draft, solution}]}
 let active = 0;            // index of the file being edited
 let dirty = false;
@@ -205,6 +217,43 @@ function renderMarkdown(md) {
   return pre.outerHTML;
 }
 
+// Show markdown in the reading pane. Links to lessons/NN.md (which work on GitHub and in a
+// local checkout) become in-page #lesson-N links.
+function showReadme(md, assetId) {
+  $("readme").innerHTML = renderMarkdown(md);
+  for (const a of $("readme").querySelectorAll("a[href]")) {
+    const m = a.getAttribute("href").match(/(?:^|\/)lessons\/(\d+)\.md$/);
+    if (m) a.setAttribute("href", `#lesson-${Number(m[1])}`);
+  }
+  for (const img of $("readme").querySelectorAll("img")) {     // diagram.svg sits next to README.md
+    const src = img.getAttribute("src");
+    if (assetId && src && !/^([a-z]+:|\/)/i.test(src)) img.src = backend.asset(assetId, src);
+  }
+}
+
+function markCurrent(id) {
+  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("current", a.dataset.id === id));
+  document.querySelector(`#nav a[data-id="${id}"]`)?.scrollIntoView({ block: "nearest" });
+  document.querySelector("main").scrollTop = 0;
+}
+
+async function loadLesson(section) {
+  if (current && dirty) await save();
+  current = null;
+  document.body.classList.add("lesson-mode");
+  const l = lessons[section];
+  const first = problems.find((p) => p.section === section);
+  showReadme(l ? l.markdown + (first ? `\n\n---\n\n**Ready?** Start with [${first.section}.${first.num} ${first.name}](#${first.id}), or use Next →.\n` : "")
+                : `No lesson for section ${section}.`);
+  markCurrent(`lesson-${section}`);
+}
+
+function route() {
+  const id = location.hash.slice(1);
+  const m = id.match(/^lesson-(\d+)$/);
+  return m ? loadLesson(Number(m[1])) : load(id);
+}
+
 function mark(status) {
   return status === "pass" ? "✓" : status === "fail" ? "✗" : "·";
 }
@@ -219,6 +268,15 @@ function renderNav() {
       const h = document.createElement("h2");
       h.textContent = `${p.section}. ${p.section_title}`;
       nav.appendChild(h);
+      if (lessons[section]) {
+        const l = document.createElement("a");
+        l.href = `#lesson-${section}`;
+        l.dataset.id = `lesson-${section}`;
+        l.className = "lesson";
+        l.innerHTML = `<span class="mark">❧</span><span class="num">${section}.0</span><span>Lesson</span>`;
+        if (location.hash.slice(1) === l.dataset.id) l.classList.add("current");
+        nav.appendChild(l);
+      }
     }
     const a = document.createElement("a");
     a.href = `#${p.id}`;
@@ -313,6 +371,7 @@ function turnstileToken() {
 
 const backend = !STATIC ? {
   problems: () => api("/api/problems"),
+  lessons: () => api("/api/lessons"),
   problem: (id) => api(`/api/problem/${id}`),
   asset: (id, src) => `/api/asset/${id}/${src}`,
   save: (id, files) => api(`/api/save/${id}`, { files }),
@@ -335,6 +394,7 @@ const backend = !STATIC ? {
     return p;
   },
   asset: (id, src) => `p/${id}/${src}`,
+  lessons: () => api("lessons.json"),
   async save(id, files) { store.set(`draft:${id}`, files); },
   async check(id, files) {
     store.set(`draft:${id}`, files);
@@ -397,11 +457,8 @@ async function load(id) {
   current = p;
   active = 0;
   for (const f of p.files) f.text = f.starter;   // like HDLBits: start fresh, load a solution on demand
-  $("readme").innerHTML = renderMarkdown(p.readme);
-  for (const img of $("readme").querySelectorAll("img")) {     // diagram.svg sits next to README.md
-    const src = img.getAttribute("src");
-    if (src && !/^([a-z]+:|\/)/i.test(src)) img.src = backend.asset(id, src);
-  }
+  document.body.classList.remove("lesson-mode");
+  showReadme(p.readme, id);
   const tabs = $("tabs");
   tabs.innerHTML = "";
   p.files.forEach((f, i) => {
@@ -417,9 +474,7 @@ async function load(id) {
   [...tabs.children].forEach((b, k) => b.classList.toggle("active", k === 0));
   $("result").style.display = "none";
   showReference(p.reference);
-  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("current", a.dataset.id === id));
-  document.querySelector(`#nav a[data-id="${id}"]`)?.scrollIntoView({ block: "nearest" });
-  document.querySelector("main").scrollTop = 0;
+  markCurrent(id);
   editor.refresh();
 }
 
@@ -601,12 +656,12 @@ function renderWave(w) {
 }
 
 function step(delta) {
-  const i = problems.findIndex((p) => current && p.id === current.id);
-  const next = problems[i + delta];
-  if (next) location.hash = next.id;
+  const i = pages.indexOf(location.hash.slice(1));
+  const next = pages[i + delta];
+  if (next) location.hash = next;
 }
 
-window.addEventListener("hashchange", () => load(location.hash.slice(1)));
+window.addEventListener("hashchange", route);
 window.addEventListener("beforeunload", () => {
   if (current && dirty) {
     backend.saveOnUnload(current.id, editedFiles());
@@ -628,10 +683,20 @@ $("next").onclick = () => step(1);
     s.async = true;
     document.head.appendChild(s);
   }
-  problems = await backend.problems();
-  const start = location.hash.slice(1) || (problems.find((p) => p.status !== "pass") || problems[0]).id;
+  const [probs, ls] = await Promise.all([backend.problems(), backend.lessons().catch(() => [])]);
+  problems = probs;
+  lessons = Object.fromEntries(ls.map((l) => [l.section, l]));
+  pages = [];
+  for (const p of problems) {
+    if (lessons[p.section] && !pages.includes(`lesson-${p.section}`)) pages.push(`lesson-${p.section}`);
+    pages.push(p.id);
+  }
+  // A first visit opens the first lesson; after that, the first unsolved problem.
+  const todo = problems.find((p) => p.status !== "pass") || problems[0];
+  const fresh = !problems.some((p) => p.status) && lessons[todo.section];
+  const start = location.hash.slice(1) || (fresh ? `lesson-${todo.section}` : todo.id);
   renderNav();
-  if (location.hash.slice(1) === start) await load(start);
+  if (location.hash.slice(1) === start) await route();
   else location.hash = start;
 })();
 </script>

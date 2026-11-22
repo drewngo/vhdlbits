@@ -1,5 +1,7 @@
 # 10.5 sipo8
 
+*New to these ideas? Start with the [Section 10 lesson](../../lessons/10.md).*
+
 **New concept:** serial-to-parallel with a bit counter.
 
 Serial-in, parallel-out: shift bits in one at a time and count them. When a full
@@ -7,7 +9,11 @@ word has arrived, publish it and raise a one-cycle strobe. For **LSB-first**
 data, shift right and enter new bits at the top, so the first bit ends up in
 bit 0.
 
-**Coming from Verilog:** Same structure.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same structure.
+
+</details>
 
 ## Task
 

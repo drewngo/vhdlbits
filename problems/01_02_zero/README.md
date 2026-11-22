@@ -1,5 +1,7 @@
 # 1.2 zero
 
+*New to these ideas? Start with the [Section 1 lesson](../../lessons/01.md).*
+
 **New concept:** a design with only an output.
 
 An entity doesn't need inputs. Constant drivers like this show up as tie-offs:
@@ -9,7 +11,11 @@ unused enables pulled low, unused chip selects pulled high, and so on.
 spare_cs_n <= '1';   -- park an unused active-low chip select
 ```
 
-**Coming from Verilog:** Same as before: no `1'b0`, no `assign`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as before: no `1'b0`, no `assign`.
+
+</details>
 
 ## Task
 

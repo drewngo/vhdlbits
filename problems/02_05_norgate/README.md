@@ -1,5 +1,7 @@
 # 2.5 norgate
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** VHDL has `nor`/`nand`/`xnor` keywords.
 
 Inverted gates are operators of their own:
@@ -8,7 +10,11 @@ Inverted gates are operators of their own:
 any_low <= x nand y;    -- same as not (x and y)
 ```
 
-**Coming from Verilog:** `~(a | b)` can be written directly as `a nor b`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`~(a | b)` can be written directly as `a nor b`.
+
+</details>
 
 ## Task
 

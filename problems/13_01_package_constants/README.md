@@ -1,5 +1,7 @@
 # 13.1 package_constants
 
+*New to these ideas? Start with the [Section 13 lesson](../../lessons/13.md).*
+
 **New concept:** a `package` with constants, and `use work.my_pkg.all`.
 
 A **package** collects declarations (constants, types, functions) that several
@@ -18,7 +20,11 @@ A design then imports it with `use work.bus_pkg.all;` in its context clause.
 This problem has more than one file you edit. The grader compiles every listed file,
 packages (`*_pkg.vhd`) first, then `top_module.vhd`.
 
-**Coming from Verilog:** Closest to a header of `` `define``s or a SystemVerilog `package`. VHDL packages are typed and scoped, not textual macros.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Closest to a header of `` `define``s or a SystemVerilog `package`. VHDL packages are typed and scoped, not textual macros.
+
+</details>
 
 ## Task
 

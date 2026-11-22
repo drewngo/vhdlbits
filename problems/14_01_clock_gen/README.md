@@ -1,5 +1,7 @@
 # 14.1 clock_gen
 
+*New to these ideas? Start with the [Section 14 lesson](../../lessons/14.md).*
+
 **New concept:** a clock process with `wait for`.
 
 A testbench is an entity with no ports. Inside it, simulation-only constructs are
@@ -26,7 +28,11 @@ testbench's log. Only the final value at each instant counts, so it doesn't matt
 how many delta cycles your assignments take. Your simulation must end at the same
 time via `std.env.finish`.
 
-**Coming from Verilog:** `always #5 clk = ~clk;` becomes `clk <= not clk after 5 ns;`, and `$finish` becomes `std.env.finish`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`always #5 clk = ~clk;` becomes `clk <= not clk after 5 ns;`, and `$finish` becomes `std.env.finish`.
+
+</details>
 
 ## Task
 

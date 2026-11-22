@@ -1,5 +1,7 @@
 # 10.4 lfsr5
 
+*New to these ideas? Start with the [Section 10 lesson](../../lessons/10.md).*
+
 **New concept:** Galois LFSR.
 
 A **linear feedback shift register** produces a pseudo-random sequence. In the
@@ -11,7 +13,11 @@ is a trap, so never reset to zero.
 Tap positions are traditionally numbered from 1. A tap at position `n` (the
 register width) is just the wrap-around itself.
 
-**Coming from Verilog:** Same structure: a concatenation with a few XORs.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same structure: a concatenation with a few XORs.
+
+</details>
 
 ## Task
 

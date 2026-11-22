@@ -1,5 +1,7 @@
 # 4.9 add_sub
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** reusing an adder for subtraction (XOR the B input, carry-in = sub).
 
 In two's complement, `a - b = a + (not b) + 1`. So one adder does both: XOR `b`
@@ -12,7 +14,11 @@ To XOR every bit of a vector with one bit, build a vector of copies:
 flipped <= v xor (v'range => inv);
 ```
 
-**Coming from Verilog:** `b ^ {32{sub}}` becomes `b xor (31 downto 0 => sub)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`b ^ {32{sub}}` becomes `b xor (31 downto 0 => sub)`.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 5.10 min4
 
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
 **New concept:** intermediate values in a process.
 
 Variables are handy for multi-step combinational calculations: each step builds on
@@ -18,7 +20,11 @@ end process;
 `<` and `>` on `std_logic_vector` compare as *strings* of characters, which happens
 to work for equal lengths but is a bad habit. Convert to `unsigned` first.
 
-**Coming from Verilog:** Comparisons on `std_logic_vector` aren't numeric. Cast to `unsigned`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Comparisons on `std_logic_vector` aren't numeric. Cast to `unsigned`.
+
+</details>
 
 ## Task
 

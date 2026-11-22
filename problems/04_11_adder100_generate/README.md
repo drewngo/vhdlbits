@@ -1,5 +1,7 @@
 # 4.11 adder100_generate
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** scaling a generate loop up.
 
 Generate loops don't care about size. Use the vectors' attributes to avoid magic
@@ -9,7 +11,11 @@ numbers: `a'range` is `99 downto 0`, `a'high` is 99, `a'length` is 100.
 g: for i in din'range generate ... end generate g;
 ```
 
-**Coming from Verilog:** Same as a 100-iteration `genvar` loop.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as a 100-iteration `genvar` loop.
+
+</details>
 
 ## Task
 

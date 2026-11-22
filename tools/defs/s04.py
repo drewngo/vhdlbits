@@ -167,12 +167,15 @@ PROBLEMS = [
         num=1, name="instantiate",
         concept="direct entity instantiation `u0: entity work.mod_a port map (...)` with named association `=>`.",
         intro="""
-            Every problem in this section ships one or more modules in `provided/`. The grader
-            compiles them into the same library as your design, so you can use them without
-            editing them.
+            Every problem in this section ships one or more ready-made designs in
+            `provided/`. The grader compiles them alongside yours, so you can use them
+            without editing them.
 
-            A **direct entity instantiation** names the library (`work` is your own design
-            library), the entity, and how each of its ports connects:
+            Using one is like placing a chip on a circuit board: you put down a copy, give
+            it a reference name, and connect each of its pins to one of your wires. That's
+            a **direct entity instantiation**. It names the library (`work` holds your
+            designs and the provided ones), the entity, and how each of its ports
+            connects:
 
             ```vhdl
             u_inv: entity work.inverter
@@ -351,8 +354,12 @@ PROBLEMS = [
         num=8, name="generate_adder",
         concept="`for ... generate` with instances and a carry array signal.",
         intro="""
-            A `for ... generate` can create instances too. Carries between stages are easiest
-            to handle as a vector one bit longer than the adder, so that stage `i` reads
+            In Section 3, `for ... generate` stamped out copies of simple assignments. It
+            can stamp out copies of **instances** too, which is how long regular structures
+            like ripple-carry adders are built.
+
+            Each stage needs the carry from the stage below it. The easiest way to wire that
+            up is a carry vector one bit longer than the adder, so that stage `i` reads
             `c(i)` and writes `c(i+1)`:
 
             ```vhdl
@@ -363,6 +370,15 @@ PROBLEMS = [
               u: entity work.cell port map (x => p(i), ci => c(i), co => c(i + 1), ...);
             end generate g;
             ```
+
+            Written out, that's four instances in a chain:
+
+            ```
+            c(4) <-[cell 3]<- c(3) <-[cell 2]<- c(2) <-[cell 1]<- c(1) <-[cell 0]<- c(0) = carry_in
+            ```
+
+            Stage 0 reads `c(0)`, which you drive from the carry input; every other stage
+            reads the carry written by the stage below. No special case is needed.
         """,
         verilog="Same as a `genvar` loop containing an instance.",
         task="""
@@ -506,9 +522,12 @@ PROBLEMS = [
         num=14, name="if_generate", mode="seq",
         concept="`if ... generate` controlled by a boolean generic.",
         intro="""
-            `if ... generate` includes or excludes concurrent statements at elaboration time,
-            based on a constant condition (usually a generic). VHDL-2008 allows `elsif` and
-            `else` branches:
+            `if ... generate` includes or leaves out a block of hardware, based on a
+            constant condition (usually a generic). The choice is made once, when the
+            design is built, so the branch not taken simply doesn't exist. That's different
+            from `when ... else`, which builds *both* options plus a mux that switches
+            between them while the circuit runs. VHDL-2008 allows `elsif` and `else`
+            branches:
 
             ```vhdl
             g_dbg: if DEBUG generate

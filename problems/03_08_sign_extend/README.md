@@ -1,5 +1,7 @@
 # 3.8 sign_extend
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** aggregates `(others => x)` and `(23 downto 0 => din(7))`.
 
 An **aggregate** builds a vector by naming element positions:
@@ -12,7 +14,11 @@ mask  <= (7 downto 4 => '1', others => '0');
 The value in an aggregate can be a signal, so `(others => sel)` copies one bit
 into every position. Combined with `&`, that's sign extension.
 
-**Coming from Verilog:** `{24{din[7]}}` replication becomes `(23 downto 0 => din(7))`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`{24{din[7]}}` replication becomes `(23 downto 0 => din(7))`.
+
+</details>
 
 ## Task
 

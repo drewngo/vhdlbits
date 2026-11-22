@@ -1,5 +1,7 @@
 # 4.2 positional_map
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** positional association, and why named association is safer.
 
 A port map can also list the actuals in the order the ports were declared:
@@ -12,7 +14,11 @@ It's shorter, but if someone reorders the sub-module's ports, your design still
 compiles and is silently wrong. Use named association in real code; this problem
 is here so you can read the positional style when you meet it.
 
-**Coming from Verilog:** Same trade-off as Verilog's ordered vs. `.name()` port connections.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same trade-off as Verilog's ordered vs. `.name()` port connections.
+
+</details>
 
 ## Task
 

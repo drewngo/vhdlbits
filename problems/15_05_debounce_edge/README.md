@@ -1,11 +1,17 @@
 # 15.5 debounce_edge
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** composing two earlier designs.
 
 Real designs are mostly compositions of small, well-tested pieces. This one is
 11.6 (with a longer window) followed by 8.5.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

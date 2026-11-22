@@ -1,5 +1,7 @@
 # 6.8 enum_decoder
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** user-defined enumerated `type` inside an architecture, then decoding it to outputs.
 
 An **enumerated type** names its values. The tools choose the encoding.
@@ -18,7 +20,11 @@ end case;
 A `case` on an enum needs no `when others` if every value is listed. That's a nice
 property: add a value later and the compiler points to every `case` that forgot it.
 
-**Coming from Verilog:** Instead of `localparam` codes, VHDL has real enumerated types. The simulator shows the names in the waveform.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Instead of `localparam` codes, VHDL has real enumerated types. The simulator shows the names in the waveform.
+
+</details>
 
 ## Task
 

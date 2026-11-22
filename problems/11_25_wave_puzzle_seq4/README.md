@@ -1,12 +1,18 @@
 # 11.25 wave_puzzle_seq4
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** reverse-engineering a small state machine from a waveform.
 
 A state machine shows up in a waveform as an output that depends on *how* the
 inputs got where they are. Line up each pulse of the output with the history of
 the input just before it.
 
-**Coming from Verilog:** Nothing language-specific here.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Nothing language-specific here.
+
+</details>
 
 ## Task
 

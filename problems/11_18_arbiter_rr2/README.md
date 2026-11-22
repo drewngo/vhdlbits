@@ -1,11 +1,17 @@
 # 11.18 arbiter_rr2
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** round-robin fairness.
 
 A round-robin arbiter remembers who it served last and gives the other requester
 priority next time, so nobody starves.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

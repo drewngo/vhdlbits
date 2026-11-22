@@ -1,5 +1,7 @@
 # 10.1 shift4
 
+*New to these ideas? Start with the [Section 10 lesson](../../lessons/10.md).*
+
 **New concept:** shifting via slice-and-concatenate.
 
 A shift register is a register whose next value is a slice of itself plus a new
@@ -11,7 +13,11 @@ hist <= hist(6 downto 0) & sample;     -- shift left, new bit enters at the bott
 
 Priorities between controls are just the order of the `if`/`elsif` chain.
 
-**Coming from Verilog:** `q <= {1'b0, q[3:1]};` becomes `q <= '0' & q(3 downto 1);`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`q <= {1'b0, q[3:1]};` becomes `q <= '0' & q(3 downto 1);`.
+
+</details>
 
 ## Task
 

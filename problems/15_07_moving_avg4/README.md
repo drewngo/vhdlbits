@@ -1,12 +1,18 @@
 # 15.7 moving_avg4
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** a DSP-style sliding window.
 
 A moving average keeps the last N samples in a shift register. With N a power of
 two, the division is a shift. Mind the width of the sum: four 8-bit values need 10
 bits.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

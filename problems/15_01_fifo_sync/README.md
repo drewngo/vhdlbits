@@ -1,5 +1,7 @@
 # 15.1 fifo_sync
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** a synchronous FIFO with first-word-fall-through.
 
 A FIFO is a RAM plus a read pointer, a write pointer, and a count. With
@@ -10,7 +12,11 @@ than requesting new data.
 Corner cases are the whole job: simultaneous push and pop, full, empty. Decide
 each one explicitly.
 
-**Coming from Verilog:** Same design; the RAM is an array signal.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same design; the RAM is an array signal.
+
+</details>
 
 ## Task
 

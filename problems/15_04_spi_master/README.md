@@ -1,12 +1,18 @@
 # 15.4 spi_master
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** generating a slower interface clock and aligning data to its edges.
 
 SPI mode 0: the clock idles low, data changes while `sclk` is low, and both sides
 sample on the **rising** edge of `sclk`. Inside an FPGA, `sclk` is just a
 registered output toggled by a counter; it is never used as a clock.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

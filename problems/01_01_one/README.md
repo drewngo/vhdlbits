@@ -1,5 +1,7 @@
 # 1.1 one
 
+*New to these ideas? Start with the [Section 1 lesson](../../lessons/01.md).*
+
 **New concept:** entity + architecture, concurrent assignment, character literals.
 
 A VHDL design comes in two parts. The **entity** is the interface: its name and
@@ -20,7 +22,11 @@ end architecture rtl;
 `<=` is the signal assignment operator. A single bit is a *character literal*
 in single quotes: `'0'` or `'1'`.
 
-**Coming from Verilog:** `1'b1` is a syntax error. A single bit is written `'1'`, and there is no `assign` keyword.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`1'b1` is a syntax error. A single bit is written `'1'`, and there is no `assign` keyword.
+
+</details>
 
 ## Task
 

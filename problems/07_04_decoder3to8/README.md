@@ -1,5 +1,7 @@
 # 7.4 decoder3to8
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** one-hot output with enable.
 
 A decoder turns a binary index into a one-hot vector. With `numeric_std`, you can
@@ -15,7 +17,11 @@ end process;
 
 Assigning an element after the whole vector is fine: last assignment wins per bit.
 
-**Coming from Verilog:** `y = en << a` doesn't translate directly; build the vector explicitly.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`y = en << a` doesn't translate directly; build the vector explicitly.
+
+</details>
 
 ## Task
 

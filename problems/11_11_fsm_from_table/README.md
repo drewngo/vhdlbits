@@ -1,10 +1,16 @@
 # 11.11 fsm_from_table
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** the full sequential machine from a table.
 
 Now let the tools pick the encoding: declare an enum and transcribe the table.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 6.11 mult_u
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** `*` result width is the sum of the operand widths.
 
 `unsigned * unsigned` returns a result as wide as both operands combined, so an
@@ -11,7 +13,11 @@ area <= std_logic_vector(unsigned(w) * unsigned(h));
 
 (Contrast with `+`, which does *not* grow.)
 
-**Coming from Verilog:** In Verilog the target width decides; in VHDL the operands do, and the target must match exactly.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+In Verilog the target width decides; in VHDL the operands do, and the target must match exactly.
+
+</details>
 
 ## Task
 

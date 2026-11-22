@@ -1,5 +1,7 @@
 # 13.6 unconstrained_ports
 
+*New to these ideas? Start with the [Section 13 lesson](../../lessons/13.md).*
+
 **New concept:** unconstrained `slv` ports and `'range`/`'length` inside the architecture.
 
 A port declared as plain `std_logic_vector` (no range) is **unconstrained**: each
@@ -22,7 +24,11 @@ Don't assume the range is `N downto 0`: someone may connect a slice like
 This problem has two files. `top_module.vhd` is already written: it instantiates
 your `rev` entity at widths 5 and 13. You only edit `rev.vhd`.
 
-**Coming from Verilog:** Verilog needs a parameter for the width. VHDL can infer it from the connection.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Verilog needs a parameter for the width. VHDL can infer it from the connection.
+
+</details>
 
 ## Task
 

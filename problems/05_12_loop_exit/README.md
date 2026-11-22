@@ -1,5 +1,7 @@
 # 5.12 loop_exit
 
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
 **New concept:** `for` loops with `exit`; loops describe hardware, not runtime iteration.
 
 A `for` loop in a process unrolls at synthesis. `exit` leaves the loop early, and
@@ -16,7 +18,11 @@ end loop;
 
 The loop index is an `integer`; `to_unsigned(i, width)` converts it to a vector.
 
-**Coming from Verilog:** `break` in a SystemVerilog loop is `exit` in VHDL.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`break` in a SystemVerilog loop is `exit` in VHDL.
+
+</details>
 
 ## Task
 

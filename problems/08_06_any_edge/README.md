@@ -1,10 +1,16 @@
 # 8.6 any_edge
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** detecting a change in either direction.
 
 A change in either direction is the XOR of the current and previous values.
 
-**Coming from Verilog:** `pulse <= din ^ prev;`
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`pulse <= din ^ prev;`
+
+</details>
 
 ## Task
 

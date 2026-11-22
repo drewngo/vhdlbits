@@ -1,5 +1,7 @@
 # 12.3 ram_sp
 
+*New to these ideas? Start with the [Section 12 lesson](../../lessons/12.md).*
+
 **New concept:** array-of-vector `signal` as RAM; read-first vs. write-first.
 
 A RAM is an array **signal** written in a clocked process. With a synchronous read
@@ -19,7 +21,11 @@ end if;
 The stub declares the RAM initialized to zeros so the grader can compare reads of
 never-written addresses.
 
-**Coming from Verilog:** Same as nonblocking reads and writes of a `reg` array.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as nonblocking reads and writes of a `reg` array.
+
+</details>
 
 ## Task
 

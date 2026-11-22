@@ -1,12 +1,18 @@
 # 11.21 elevator3
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** request latching, direction preference, and a precise spec.
 
 Controllers with "nearest", "prefer" and "while" in their description are easy to
 get almost right. Before writing any VHDL, make sure the spec answers every
 *what happens if…* question. This one tries to.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

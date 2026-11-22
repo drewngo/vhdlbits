@@ -11,6 +11,7 @@ Worker (grader/worker/), which checks Turnstile and forwards to the cloud grader
 
   build/site/index.html            the page, with window.STATIC_SITE set
   build/site/problems.json         the problem list
+  build/site/lessons.json          the section lessons (lessons/NN.md)
   build/site/p/<id>.json           README, starter code, reference solution
   build/site/p/<id>/diagram*.svg   the README's images
 
@@ -51,6 +52,7 @@ def main():
          "section_title": check.SECTION_TITLES.get(p["section"], "")}
         for p in probs
     ])
+    write_json(OUT / "lessons.json", check.load_lessons())
     for p in probs:
         files = []
         for f in check.editable_files(p):

@@ -1,12 +1,18 @@
 # 16.9 bug_multiple_drivers
 
+*New to these ideas? Start with the [Section 16 lesson](../../lessons/16.md).*
+
 **New concept:** debugging a register with two controls.
 
 This file is a complete design that compiles, but it has a bug. The task below says what
 the design is **supposed** to do. Find the bug with the grader and the waveform, and fix
 it, changing as little as possible.
 
-**Coming from Verilog:** Bugs like this one exist in Verilog too; the VHDL symptoms are what's worth learning to recognize.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Bugs like this one exist in Verilog too; the VHDL symptoms are what's worth learning to recognize.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 12.1 rom_const
 
+*New to these ideas? Start with the [Section 12 lesson](../../lessons/12.md).*
+
 **New concept:** a ROM as a `constant` array of `slv` indexed with `to_integer`.
 
 A ROM is a constant array. Declare an array type, then a constant of that type,
@@ -15,7 +17,11 @@ sample <= SINE(to_integer(unsigned(phase)));
 The contents can also be computed by a function at elaboration time, which beats
 typing tables by hand.
 
-**Coming from Verilog:** A `case` or an `initial` block filling a `reg` array. In VHDL the constant is part of the type system.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+A `case` or an `initial` block filling a `reg` array. In VHDL the constant is part of the type system.
+
+</details>
 
 ## Task
 

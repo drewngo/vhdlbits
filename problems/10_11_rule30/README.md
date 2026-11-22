@@ -1,11 +1,17 @@
 # 10.11 rule30
 
+*New to these ideas? Start with the [Section 10 lesson](../../lessons/10.md).*
+
 **New concept:** a different neighbourhood rule.
 
 Rule 30 looks simple but produces chaotic patterns. Mathematica used it as a
 random number generator.
 
-**Coming from Verilog:** Same idea.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same idea.
+
+</details>
 
 ## Task
 

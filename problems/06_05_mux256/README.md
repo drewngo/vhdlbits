@@ -1,5 +1,7 @@
 # 6.5 mux256
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** `to_integer(unsigned(sel))` as an array index.
 
 Indices are integers. Convert a vector to an integer to use it as an index:
@@ -10,7 +12,11 @@ bit_out <= mask(to_integer(unsigned(addr)));
 
 Synthesis turns a variable index into a mux.
 
-**Coming from Verilog:** `din[sel]` needs `to_integer(unsigned(sel))` as the index.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`din[sel]` needs `to_integer(unsigned(sel))` as the index.
+
+</details>
 
 ## Task
 

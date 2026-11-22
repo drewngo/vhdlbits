@@ -1,11 +1,17 @@
 # 10.8 lfsr32
 
+*New to these ideas? Start with the [Section 10 lesson](../../lessons/10.md).*
+
 **New concept:** a wide Galois LFSR.
 
 Same structure as 10.4, wider. Taps at 32, 22, 2, 1 give a maximal-length
 sequence of 2³² − 1 states.
 
-**Coming from Verilog:** Same structure.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same structure.
+
+</details>
 
 ## Task
 

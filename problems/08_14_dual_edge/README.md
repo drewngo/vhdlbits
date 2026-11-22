@@ -1,5 +1,7 @@
 # 8.14 dual_edge
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** FPGAs don't have dual-edge flip-flops, so you build the behavior from two.
 
 `if rising_edge(clk) or falling_edge(clk)` simulates, but no FPGA flip-flop can
@@ -9,7 +11,11 @@ edge, and a mux driven by the clock selects whichever was updated most recently.
 (Feeding a clock into logic is normally a bad idea; this is one of the few places
 you'll see it.)
 
-**Coming from Verilog:** `always @(posedge clk or negedge clk)` is not synthesizable either.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`always @(posedge clk or negedge clk)` is not synthesizable either.
+
+</details>
 
 ## Task
 

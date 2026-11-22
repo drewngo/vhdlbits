@@ -1,5 +1,7 @@
 # 4.15 two_level_hier
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** hierarchy deeper than one level; the learner writes a submodule entity in the same file.
 
 A file can hold several design units. Each entity needs its own `library`/`use`
@@ -18,7 +20,11 @@ use ieee.std_logic_1164.all;
 entity top_module is ...
 ```
 
-**Coming from Verilog:** In Verilog, `module`s can appear in any order. VHDL needs the sub-module analyzed first.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+In Verilog, `module`s can appear in any order. VHDL needs the sub-module analyzed first.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 3.4 bitwise_vs_logical
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** VHDL has no `||`. Logical tests produce `boolean`, which you have to convert to `std_logic`.
 
 `and`/`or` on vectors are **bitwise**: they work element by element and return a
@@ -14,7 +16,11 @@ nonempty <= '1' when count /= "0000" else '0';
 Booleans can be combined with `and`/`or` too: `(x /= "00") or (z = "11")` is a
 boolean.
 
-**Coming from Verilog:** `a || b` on vectors means "either is nonzero". In VHDL write the test explicitly: `(a /= "000") or (b /= "000")`, then turn the boolean into `'1'`/`'0'`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`a || b` on vectors means "either is nonzero". In VHDL write the test explicitly: `(a /= "000") or (b /= "000")`, then turn the boolean into `'1'`/`'0'`.
+
+</details>
 
 ## Task
 

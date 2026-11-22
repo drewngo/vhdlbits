@@ -1,5 +1,7 @@
 # 11.8 handshake_fifo1
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** valid/ready handshake, a one-entry buffer.
 
 In a **valid/ready** handshake, a transfer happens on a clock edge where both
@@ -10,7 +12,11 @@ A one-entry buffer is ready when it's empty, or when its current entry is being
 taken this very cycle. That second condition is combinational from the
 downstream `out_ready`, which lets data flow every cycle.
 
-**Coming from Verilog:** Same protocol as AXI-Stream's TVALID/TREADY.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same protocol as AXI-Stream's TVALID/TREADY.
+
+</details>
 
 ## Task
 

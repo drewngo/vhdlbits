@@ -1,5 +1,7 @@
 # 8.1 dff
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** the D flip-flop.
 
 The canonical register: a process sensitive to the clock, with everything inside
@@ -17,7 +19,11 @@ end process;
 `clk'event and clk = '1'` is an older spelling you'll see in legacy code;
 `rising_edge` is preferred because it ignores `'X'`→`'1'` and similar transitions.
 
-**Coming from Verilog:** `always @(posedge clk) q <= d;`
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`always @(posedge clk) q <= d;`
+
+</details>
 
 ## Task
 

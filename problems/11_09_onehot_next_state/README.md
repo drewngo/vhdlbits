@@ -1,5 +1,7 @@
 # 11.9 onehot_next_state
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** deriving next-state equations by hand for a one-hot encoding.
 
 With one-hot encoding, each state has its own flip-flop. The next-state logic for
@@ -7,7 +9,11 @@ state `S` is just "OR over every transition that enters `S`": for each source
 state and input condition that leads to `S`, AND the source's bit with the
 condition.
 
-**Coming from Verilog:** Same derivation.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same derivation.
+
+</details>
 
 ## Task
 

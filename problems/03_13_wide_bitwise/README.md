@@ -1,11 +1,17 @@
 # 3.13 wide_bitwise
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** bitwise ops on wide vectors are a single line.
 
 Bitwise operators on equal-length vectors produce a vector of the same length, so
 the width of the operands doesn't change the code.
 
-**Coming from Verilog:** Same as Verilog, with keyword operators.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as Verilog, with keyword operators.
+
+</details>
 
 ## Task
 

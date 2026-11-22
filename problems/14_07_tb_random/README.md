@@ -1,5 +1,7 @@
 # 14.7 tb_random
 
+*New to these ideas? Start with the [Section 14 lesson](../../lessons/14.md).*
+
 **New concept:** `ieee.math_real.uniform` for constrained-random stimulus.
 
 `ieee.math_real` provides `uniform(seed1, seed2, x)`, which returns a real `x` in
@@ -23,7 +25,11 @@ it must not report any `error` or `failure`, and once with each of several buggy
 *mutants* of the design, where it must report at least one. Mutants your testbench
 doesn't catch are listed as SURVIVED.
 
-**Coming from Verilog:** `$random` / `$urandom` become `uniform` with explicit seed variables.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`$random` / `$urandom` become `uniform` with explicit seed variables.
+
+</details>
 
 ## Task
 

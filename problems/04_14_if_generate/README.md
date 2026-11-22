@@ -1,10 +1,15 @@
 # 4.14 if_generate
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** `if ... generate` controlled by a boolean generic.
 
-`if ... generate` includes or excludes concurrent statements at elaboration time,
-based on a constant condition (usually a generic). VHDL-2008 allows `elsif` and
-`else` branches:
+`if ... generate` includes or leaves out a block of hardware, based on a
+constant condition (usually a generic). The choice is made once, when the
+design is built, so the branch not taken simply doesn't exist. That's different
+from `when ... else`, which builds *both* options plus a mux that switches
+between them while the circuit runs. VHDL-2008 allows `elsif` and `else`
+branches:
 
 ```vhdl
 g_dbg: if DEBUG generate
@@ -14,7 +19,11 @@ else generate
 end generate g_dbg;
 ```
 
-**Coming from Verilog:** Same as a Verilog `generate if`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as a Verilog `generate if`.
+
+</details>
 
 ## Task
 

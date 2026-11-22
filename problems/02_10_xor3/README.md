@@ -1,5 +1,7 @@
 # 2.10 xor3
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** chaining a single associative operator.
 
 A chain of one operator needs no parentheses: `a or b or c`. Only *mixing*
@@ -9,7 +11,11 @@ operators requires them.
 any_err <= err0 or err1 or err2;
 ```
 
-**Coming from Verilog:** Same as `a ^ b ^ c`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as `a ^ b ^ c`.
+
+</details>
 
 ## Task
 

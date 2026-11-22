@@ -1,5 +1,7 @@
 # 3.2 byte_split
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** slices `x(15 downto 8)`.
 
 A slice is a contiguous sub-range of a vector. The slice direction must match the
@@ -9,7 +11,11 @@ declaration (`downto` for a `downto` vector).
 opcode <= word(31 downto 26);
 ```
 
-**Coming from Verilog:** `x[15:8]` becomes `x(15 downto 8)`. Writing `x(8 to 15)` on a `downto` vector is a null slice, not a reversal.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`x[15:8]` becomes `x(15 downto 8)`. Writing `x(8 to 15)` on a `downto` vector is a null slice, not a reversal.
+
+</details>
 
 ## Task
 

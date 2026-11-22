@@ -1,5 +1,7 @@
 # 7.14 truth_table3
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** implementing from a table.
 
 When a function is given as a table, a `case` on the concatenated inputs is a
@@ -11,7 +13,11 @@ case std_logic_vector'(x & z) is
   when "00" => ...
 ```
 
-**Coming from Verilog:** `case ({a,b,c})` needs a typed vector in VHDL: qualify the concatenation or use a helper signal.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`case ({a,b,c})` needs a typed vector in VHDL: qualify the concatenation or use a helper signal.
+
+</details>
 
 ## Task
 

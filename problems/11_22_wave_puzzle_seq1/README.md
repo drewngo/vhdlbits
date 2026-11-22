@@ -1,12 +1,18 @@
 # 11.22 wave_puzzle_seq1
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** reverse-engineering a sequential circuit from a waveform.
 
 7.15 recovered a truth table from a trace. With a clock, an output can depend on
 earlier inputs too, so read the waveform edge by edge: at each rising edge, which
 inputs (now and at earlier edges) decide what `q` becomes?
 
-**Coming from Verilog:** Nothing language-specific here.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Nothing language-specific here.
+
+</details>
 
 ## Task
 

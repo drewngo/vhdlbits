@@ -1,5 +1,7 @@
 # 5.3 if_mux
 
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
 **New concept:** `when ... else` (concurrent) vs. `if/elsif/else` (in a process).
 
 The same choice can be written two ways. Outside a process, a **conditional
@@ -26,7 +28,11 @@ Conditions must be `boolean`: write `error = '1'`, not just `error`.
 (VHDL-2008 does allow `if error then` for `std_logic` via the `??` condition
 operator, but the explicit form is clearer.)
 
-**Coming from Verilog:** `assign y = c ? b : a;` becomes `y <= b when c = '1' else a;`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`assign y = c ? b : a;` becomes `y <= b when c = '1' else a;`.
+
+</details>
 
 ## Task
 

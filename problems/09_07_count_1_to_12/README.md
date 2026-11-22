@@ -1,11 +1,17 @@
 # 9.7 count_1_to_12
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** a counter that doesn't start at zero.
 
 Not every counter starts at 0. The reset value and the wrap value are both just
 constants.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

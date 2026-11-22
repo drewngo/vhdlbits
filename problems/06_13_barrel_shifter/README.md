@@ -1,5 +1,7 @@
 # 6.13 barrel_shifter
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** `shift_left`/`shift_right` with a `to_integer` amount.
 
 `numeric_std` provides `shift_left(x, n)` and `shift_right(x, n)`. `shift_right`
@@ -12,7 +14,11 @@ scaled <= std_logic_vector(shift_right(signed(sample), 3));    -- divide by 8, r
 
 The amount is a `natural`, so a vector amount needs `to_integer(unsigned(...))`.
 
-**Coming from Verilog:** `<<`, `>>`, `>>>` become `shift_left`, `shift_right` on `unsigned`, and `shift_right` on `signed`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`<<`, `>>`, `>>>` become `shift_left`, `shift_right` on `unsigned`, and `shift_right` on `signed`.
+
+</details>
 
 ## Task
 

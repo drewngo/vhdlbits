@@ -1,11 +1,17 @@
 # 7.21 thermometer
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** thermometer code (common in ADC/flash designs).
 
 A **thermometer code** sets the lowest `n` bits of a vector, like mercury rising.
 Flash ADCs produce it naturally from a row of comparators.
 
-**Coming from Verilog:** Nothing new; a loop or a lookup.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Nothing new; a loop or a lookup.
+
+</details>
 
 ## Task
 

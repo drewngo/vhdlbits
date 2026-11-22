@@ -1,5 +1,7 @@
 # 4.5 adder32
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** wiring a carry between instances.
 
 Large adders are often built from smaller ones by passing the carry along. A port
@@ -12,7 +14,11 @@ u_lo: entity work.add8 port map (a => x(7 downto 0), b => z(7 downto 0),
 
 An unused output can be left unconnected with `open`: `cout => open`.
 
-**Coming from Verilog:** Unconnected outputs are `.cout()` in Verilog and `cout => open` in VHDL.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Unconnected outputs are `.cout()` in Verilog and `cout => open` in VHDL.
+
+</details>
 
 ## Task
 

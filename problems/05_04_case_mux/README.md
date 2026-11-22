@@ -1,5 +1,7 @@
 # 5.4 case_mux
 
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
 **New concept:** `case` statements need `when others`, because a `std_logic_vector` has 9^n possible values.
 
 A `case` statement inside a process picks one branch by value:
@@ -17,7 +19,11 @@ The choices must cover **every** possible value of the selector. A 2-bit
 effectively mandatory. Several values can share a branch with `|`:
 `when "10" | "11" =>`.
 
-**Coming from Verilog:** Verilog's `default:` is `when others =>`, and it's required here, not optional.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Verilog's `default:` is `when others =>`, and it's required here, not optional.
+
+</details>
 
 ## Task
 

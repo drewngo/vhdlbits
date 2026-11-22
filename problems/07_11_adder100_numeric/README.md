@@ -1,5 +1,7 @@
 # 7.11 adder100_numeric
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** compare with 4.11. One line with `numeric_std` gives the same hardware.
 
 Synthesis tools recognize `+` and build an adder using the FPGA's dedicated carry
@@ -10,7 +12,11 @@ carry-in and carry-out is a single expression if you widen by one bit:
 wide <= ('0' & unsigned(x)) + unsigned(z) + ci;    -- VHDL-2008: unsigned + std_logic
 ```
 
-**Coming from Verilog:** `assign {cout, sum} = a + b + cin;` maps to a 101-bit `unsigned` sum.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`assign {cout, sum} = a + b + cin;` maps to a 101-bit `unsigned` sum.
+
+</details>
 
 ## Task
 

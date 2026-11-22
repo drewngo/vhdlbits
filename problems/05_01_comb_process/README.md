@@ -1,10 +1,14 @@
 # 5.1 comb_process
 
-**New concept:** `process(all)` (VHDL-2008) is the equivalent of `always @(*)`.
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
 
-A **process** is a block of *sequential* statements (`if`, `case`, loops) that
-re-runs whenever something in its sensitivity list changes. `process(all)` means
-"every signal read inside", which is what you want for combinational logic.
+**New concept:** a combinational process, `process(all)`: describing logic as a short recipe that re-runs whenever an input changes.
+
+A **process** lets you describe logic as a recipe: a block of statements
+(`if`, `case`, loops) that run top to bottom. The list in parentheses is the
+**sensitivity list**, which says when the recipe re-runs. `process(all)` means
+"whenever any signal read inside changes", which is what you want for
+combinational logic (gates, with no memory).
 
 ```vhdl
 process(all)
@@ -13,10 +17,20 @@ begin
 end process;
 ```
 
-The process as a whole is still one concurrent statement, side by side with
-ordinary `<=` assignments in the architecture.
+Every time `smoke` or `heat` changes, the process runs, in zero simulated
+time, and `alarm` follows. The hardware is a single OR gate, exactly as if you
+had written `alarm <= smoke or heat;` outside the process.
 
-**Coming from Verilog:** `always @(*)` becomes `process(all)`, and `begin ... end` becomes `begin ... end process;`. Inside a process, `<=` is still the signal assignment.
+From the outside, the whole process is **one concurrent statement**, sitting
+side by side with ordinary `<=` assignments in the architecture. Only the
+lines *inside* it run in order. The Section 5 lesson explains the full
+simulation model; it's worth reading before this section.
+
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`always @(*)` becomes `process(all)`, and `begin ... end` becomes `begin ... end process;`. Inside a process, `<=` is still the signal assignment.
+
+</details>
 
 ## Task
 

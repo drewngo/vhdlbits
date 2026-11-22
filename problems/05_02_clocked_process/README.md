@@ -1,8 +1,13 @@
 # 5.2 clocked_process
 
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
 **New concept:** `process(clk)` + `if rising_edge(clk) then`.
 
-A flip-flop is a process that only acts on a clock edge:
+A **flip-flop** is a one-bit memory: at each **rising edge** of the clock (the
+instant it goes from `'0'` to `'1'`) it copies its input to its output, and
+the rest of the time its output holds still. You describe one with a process
+that wakes on the clock and only acts on its rising edge:
 
 ```vhdl
 process(clk)
@@ -13,10 +18,16 @@ begin
 end process;
 ```
 
-`rising_edge(clk)` is true only during the simulation cycle in which `clk` goes
-from `'0'` to `'1'`. Every signal assigned inside that `if` becomes a register.
+`rising_edge(clk)` is true only at the instant `clk` goes from `'0'` to `'1'`.
+**Every signal assigned inside that `if` becomes a flip-flop** (a register),
+whatever the expression. `y <= a xor b;` inside it means "an XOR gate feeding
+a flip-flop", so `y` shows `a xor b` as it was at the last rising edge.
 
-**Coming from Verilog:** `always @(posedge clk) q <= d;` becomes the process above.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`always @(posedge clk) q <= d;` becomes the process above.
+
+</details>
 
 ## Task
 

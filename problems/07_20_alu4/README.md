@@ -1,5 +1,7 @@
 # 7.20 alu4
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** a small ALU, the bridge to a CPU datapath.
 
 An ALU is a mux in front of several function units. Compute the selected result in
@@ -8,7 +10,11 @@ a `case`, then derive flags from the result.
 Comparison results are one bit, zero-extended to the ALU width, as in RISC-V
 `slt`.
 
-**Coming from Verilog:** Signed vs. unsigned comparisons are explicit casts here, not declarations.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Signed vs. unsigned comparisons are explicit casts here, not declarations.
+
+</details>
 
 ## Task
 

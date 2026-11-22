@@ -1,12 +1,18 @@
 # 8.12 t_ff
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** toggling from the current state.
 
 A toggle flip-flop inverts its state when `t = '1'`. The next state depends on
 the current one, so the process reads back the signal it assigns. That's fine
 for a register: the read gives last cycle's value.
 
-**Coming from Verilog:** `q <= q ^ t;`
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`q <= q ^ t;`
+
+</details>
 
 ## Task
 

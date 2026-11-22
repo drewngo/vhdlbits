@@ -1,5 +1,7 @@
 # 6.17 std_ulogic_note
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** `std_ulogic` (unresolved) vs. `std_logic`, and multiple-driver errors caught at compile time.
 
 `std_logic` is a *resolved* subtype of `std_ulogic`: when a signal has several
@@ -18,7 +20,11 @@ Many style guides (and the VHDL-2008 standard library) prefer `std_ulogic` and
 with `std_logic`, since in VHDL-2008 `std_logic_vector` is a subtype of
 `std_ulogic_vector`.
 
-**Coming from Verilog:** Verilog `wire` resolves multiple drivers silently. `std_ulogic` is closer to SystemVerilog's single-driver `logic` checks.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Verilog `wire` resolves multiple drivers silently. `std_ulogic` is closer to SystemVerilog's single-driver `logic` checks.
+
+</details>
 
 ## Task
 

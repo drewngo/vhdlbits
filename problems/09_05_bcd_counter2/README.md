@@ -1,11 +1,17 @@
 # 9.5 bcd_counter2
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** cascading counters with enables.
 
 Counters chain by enables: the second stage advances when the first stage is
 about to wrap *and* is enabled. Everything stays on the same clock.
 
-**Coming from Verilog:** Same structure: no ripple clocks.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same structure: no ripple clocks.
+
+</details>
 
 ## Task
 

@@ -73,6 +73,19 @@ VERILOG_HINTS = [h for h in VERILOG_HINTS if h[1]]
 # Problem discovery
 # --------------------------------------------------------------------------
 
+LESSONS = ROOT / "lessons"
+
+
+def load_lessons():
+    """[{section, title, markdown}] for every lessons/NN.md, in section order."""
+    out = []
+    if LESSONS.is_dir():
+        for f in sorted(LESSONS.glob("[0-9][0-9].md")):
+            sec = int(f.stem)
+            out.append({"section": sec, "title": SECTION_TITLES.get(sec, ""), "markdown": f.read_text()})
+    return out
+
+
 def load_problems():
     probs = []
     if not PROBLEMS.is_dir():

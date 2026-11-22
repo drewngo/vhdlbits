@@ -1,12 +1,18 @@
 # 12.6 regfile_rv
 
+*New to these ideas? Start with the [Section 12 lesson](../../lessons/12.md).*
+
 **New concept:** a RISC-V register file (x0 hard-wired to zero).
 
 A CPU register file has two read ports (for `rs1` and `rs2`) and one write port.
 Reads are combinational so an instruction gets its operands in the same cycle.
 In RISC-V, register `x0` always reads as zero and ignores writes.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

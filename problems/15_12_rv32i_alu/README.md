@@ -1,12 +1,18 @@
 # 15.12 rv32i_alu
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** a real ALU, bridge to the RISC-V core.
 
 The RV32I integer ALU is selected by the instruction's `funct3` plus bit 5 of
 `funct7` (which distinguishes ADD/SUB and SRL/SRA). Shift amounts use only the low
 5 bits of `b`.
 
-**Coming from Verilog:** Same; arithmetic shift right is `shift_right` on `signed`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same; arithmetic shift right is `shift_right` on `signed`.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 4.6 carry_select
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** duplicating hardware to save delay.
 
 In a ripple design the upper half has to wait for the lower half's carry. A
@@ -13,7 +15,11 @@ A conditional assignment works as a vector mux:
 result <= alt when use_alt = '1' else normal;
 ```
 
-**Coming from Verilog:** The final mux is `assign sum_hi = c16 ? s1 : s0;`, written with `when ... else`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+The final mux is `assign sum_hi = c16 ? s1 : s0;`, written with `when ... else`.
+
+</details>
 
 ## Task
 

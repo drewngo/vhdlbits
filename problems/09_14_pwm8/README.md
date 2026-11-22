@@ -1,12 +1,18 @@
 # 9.14 pwm8
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** a free-running counter compared against a duty value.
 
 Pulse-width modulation: a counter runs freely, and the output is high while the
 counter is below a threshold. The fraction of time spent high is
 `duty / 256`.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

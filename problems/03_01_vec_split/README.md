@@ -1,5 +1,7 @@
 # 3.1 vec_split
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** `std_logic_vector`, `downto`, single-bit indexing.
 
 A vector is declared with its index range. `downto` puts the highest index on the
@@ -13,7 +15,11 @@ busy <= flags(2);        -- one bit: parentheses, not brackets
 
 Assigning a whole vector requires the same length on both sides.
 
-**Coming from Verilog:** `v[2]` becomes `v(2)`, and `[2:0]` in a declaration becomes `(2 downto 0)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`v[2]` becomes `v(2)`, and `[2:0]` in a declaration becomes `(2 downto 0)`.
+
+</details>
 
 ## Task
 

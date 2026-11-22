@@ -1,11 +1,17 @@
 # 6.12 mult_s
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** signed multiplication.
 
 `signed * signed` also returns the combined width, and handles the signs for you.
 Don't multiply as `unsigned` and fix up afterward.
 
-**Coming from Verilog:** `$signed(a) * $signed(b)` is `signed(a) * signed(b)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`$signed(a) * $signed(b)` is `signed(a) * signed(b)`.
+
+</details>
 
 ## Task
 

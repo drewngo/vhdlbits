@@ -27,6 +27,9 @@ SVG string (or a list of them) built with tools/diagrams.py. Each is written nex
 README as diagram.svg (diagram_2.svg, ...) and shown under the task, using the SVG's <title>
 as the alt text. A figure may also be a function of the problem (its problem.json, with "dir"),
 called once problem.json is written: tools/refwave.py draws waveforms from the reference.
+
+Each section also has a hand-written lesson, lessons/NN.md, which teaches the section's ideas
+from scratch before the problems. Every README links to it; the web UI shows it as "N.0".
 """
 import importlib.util
 import json
@@ -165,14 +168,22 @@ def diagram_names(svgs):
     return ["diagram.svg" if i == 0 else f"diagram_{i + 1}.svg" for i in range(len(svgs))]
 
 
+def lesson_link(sec):
+    """The section's lesson (lessons/NN.md), relative to problems/<id>/README.md."""
+    return f"../../lessons/{sec:02d}.md"
+
+
 def readme(sec, pdef, stub, svgs=()):
     out = [f"# {sec}.{pdef['num']} {pdef['name']}", ""]
+    out.append(f"*New to these ideas? Start with the [Section {sec} lesson]({lesson_link(sec)}).*")
+    out.append("")
     out.append(f"**New concept:** {pdef['concept']}")
     out.append("")
     if pdef.get("intro"):
         out += [md(pdef["intro"]), ""]
     if pdef.get("verilog"):
-        out += [f"**Coming from Verilog:** {md(pdef['verilog'])}", ""]
+        out += ["<details class=\"verilog\"><summary>Coming from Verilog?</summary>", "",
+                md(pdef["verilog"]), "", "</details>", ""]
     out += ["## Task", "", md(pdef["task"]), ""]
     for fname, svg in zip(diagram_names(svgs), svgs):
         alt = re.search(r"<title>(.*?)</title>", svg).group(1)

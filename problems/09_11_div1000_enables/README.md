@@ -1,5 +1,7 @@
 # 9.11 div1000_enables
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** building a divider from cascaded decade counters and exposing their enables.
 
 Three decade counters in a chain divide by 1000. Stage 0 counts every cycle;
@@ -7,7 +9,11 @@ stage 1 advances when stage 0 is at 9; stage 2 when both stage 0 and stage 1 are
 at 9. When all three are at 9, the next edge wraps them all, so that's when the
 1000-cycle tick fires.
 
-**Coming from Verilog:** Same structure.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same structure.
+
+</details>
 
 ## Task
 

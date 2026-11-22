@@ -1,11 +1,17 @@
 # 7.9 mux2_wide
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** wide muxes are still one line.
 
 `when ... else` works on vectors of any width, so a 100-bit mux reads exactly like
 a 1-bit one.
 
-**Coming from Verilog:** `sel ? b : a` becomes `b when sel = '1' else a`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`sel ? b : a` becomes `b when sel = '1' else a`.
+
+</details>
 
 ## Task
 

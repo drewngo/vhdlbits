@@ -1,12 +1,18 @@
 # 15.8 fir4
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** a constant-coefficient FIR filter.
 
 A finite impulse response filter is a weighted sum of the last few samples. With
 small constant coefficients, synthesis turns the multiplications into shifts and
 adds (`3·x = 2x + x`).
 
-**Coming from Verilog:** Same; watch the signed widths.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same; watch the signed widths.
+
+</details>
 
 ## Task
 

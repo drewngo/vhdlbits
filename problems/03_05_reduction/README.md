@@ -1,5 +1,7 @@
 # 3.5 reduction
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** VHDL-2008 unary reduction operators (`and v`, `or v`, `xor v`).
 
 VHDL-2008 lets you put a logical operator in front of a single vector. It folds the
@@ -11,7 +13,11 @@ all_ready <= and ready_vec;   -- '1' only if every bit is '1'
 
 Before 2008 you needed a loop or a function for this.
 
-**Coming from Verilog:** `&v`, `|v`, `^v` become `and v`, `or v`, `xor v`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`&v`, `|v`, `^v` become `and v`, `or v`, `xor v`.
+
+</details>
 
 ## Task
 

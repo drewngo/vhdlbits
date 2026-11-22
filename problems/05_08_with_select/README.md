@@ -1,5 +1,7 @@
 # 5.8 with_select
 
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
 **New concept:** concurrent selected assignment `with sel select y <= ...`.
 
 `with ... select` is the concurrent cousin of `case`. It is a single statement,
@@ -15,7 +17,11 @@ with op select
 The same coverage rule applies: `when others` is needed for `std_logic_vector`
 selectors.
 
-**Coming from Verilog:** A `case` in an `always @(*)`, written without the process.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+A `case` in an `always @(*)`, written without the process.
+
+</details>
 
 ## Task
 

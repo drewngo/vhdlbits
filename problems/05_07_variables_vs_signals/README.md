@@ -1,10 +1,14 @@
 # 5.7 variables_vs_signals
 
-**New concept:** inside a clocked process, a `variable` updates immediately (like blocking `=`) while a `signal` updates at the end of the process (like nonblocking `<=`).
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
+**New concept:** inside a process, a `variable` (`:=`) takes its new value immediately, while a `signal` (`<=`) only changes once the process finishes.
 
 A **variable** is declared inside a process and assigned with `:=`. The new value
-is visible on the very next line. A **signal** assignment `<=` only schedules
-the new value; the process keeps seeing the old value until it suspends.
+is visible on the very next line, like a variable in a program. A **signal**
+assignment `<=` only *schedules* the new value: the process keeps seeing the
+old value until it finishes running. (The Section 5 lesson walks through
+this model step by step.)
 
 ```vhdl
 process(clk)
@@ -18,10 +22,16 @@ begin
 end process;
 ```
 
-A signal assigned inside a clocked process is a register. Reading it back in the
-same process gives last cycle's value, which adds one cycle of delay.
+In a clocked process this has a hardware meaning. A signal assigned there is a
+flip-flop, so reading it back gives its value from *before* this clock edge:
+last cycle's value, one cycle of delay. A variable that's written before it's
+read is just a name for a wire inside this cycle's logic, so it adds no delay.
 
-**Coming from Verilog:** A variable behaves like a blocking `=`, and a signal like a nonblocking `<=`. Unlike Verilog, the two can't be mixed up, because they are different kinds of object.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+A variable behaves like a blocking `=`, and a signal like a nonblocking `<=`. Unlike Verilog, the two can't be mixed up, because they are different kinds of object.
+
+</details>
 
 ## Task
 

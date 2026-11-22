@@ -1,12 +1,18 @@
 # 8.8 dff_negedge
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** `falling_edge(clk)`.
 
 `falling_edge(clk)` works just like `rising_edge`. Designs that use both edges of
 one clock are rare in FPGAs. They halve the time available for logic between the
 two edges.
 
-**Coming from Verilog:** `always @(negedge clk)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`always @(negedge clk)`.
+
+</details>
 
 ## Task
 

@@ -1,12 +1,18 @@
 # 10.2 rotate8
 
+*New to these ideas? Start with the [Section 10 lesson](../../lessons/10.md).*
+
 **New concept:** `rotate_left`/`rotate_right` from `numeric_std`, or by hand.
 
 A rotation moves the bit that falls off one end back in at the other.
 `numeric_std` provides `rotate_left(x, n)` and `rotate_right(x, n)` for
 `unsigned` and `signed`; with slices it's `v(0) & v(7 downto 1)` (right by one).
 
-**Coming from Verilog:** `{q[0], q[7:1]}`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`{q[0], q[7:1]}`.
+
+</details>
 
 ## Task
 

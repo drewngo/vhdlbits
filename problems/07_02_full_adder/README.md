@@ -1,11 +1,17 @@
 # 7.2 full_adder
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** adding a carry-in.
 
 A full adder adds three bits. The sum is the XOR of all three; the carry-out is
 `'1'` when at least two inputs are `'1'` (the majority function from 2.12).
 
-**Coming from Verilog:** Same gates; remember the parentheses around each product term.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same gates; remember the parentheses around each product term.
+
+</details>
 
 ## Task
 

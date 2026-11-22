@@ -1,5 +1,7 @@
 # 8.4 dff_enable
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** clock enable (not clock gating).
 
 To make a register update only sometimes, use an **enable** inside the clocked
@@ -17,7 +19,11 @@ end if;
 A missing `else` in a *clocked* process is fine: it means "hold". (It's only a
 latch problem in combinational processes.)
 
-**Coming from Verilog:** `if (en) q <= d;` inside `always @(posedge clk)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`if (en) q <= d;` inside `always @(posedge clk)`.
+
+</details>
 
 ## Task
 

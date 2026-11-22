@@ -1,5 +1,7 @@
 # 15.9 isqrt_seq
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** an iterative datapath with a start/busy/done handshake.
 
 Some functions are too big to compute in one cycle, so you compute one bit per
@@ -13,7 +15,11 @@ cycle only. The result outputs hold their value until the next completion. `star
 ignored while `busy = '1'` (it is accepted again in the `done` cycle). Active-high
 synchronous `reset` → idle, results 0, `done = '0'`.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

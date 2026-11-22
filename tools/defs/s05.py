@@ -3,11 +3,13 @@ SECTION = 5
 PROBLEMS = [
     dict(
         num=1, name="comb_process",
-        concept="`process(all)` (VHDL-2008) is the equivalent of `always @(*)`.",
+        concept="a combinational process, `process(all)`: describing logic as a short recipe that re-runs whenever an input changes.",
         intro="""
-            A **process** is a block of *sequential* statements (`if`, `case`, loops) that
-            re-runs whenever something in its sensitivity list changes. `process(all)` means
-            "every signal read inside", which is what you want for combinational logic.
+            A **process** lets you describe logic as a recipe: a block of statements
+            (`if`, `case`, loops) that run top to bottom. The list in parentheses is the
+            **sensitivity list**, which says when the recipe re-runs. `process(all)` means
+            "whenever any signal read inside changes", which is what you want for
+            combinational logic (gates, with no memory).
 
             ```vhdl
             process(all)
@@ -16,8 +18,14 @@ PROBLEMS = [
             end process;
             ```
 
-            The process as a whole is still one concurrent statement, side by side with
-            ordinary `<=` assignments in the architecture.
+            Every time `smoke` or `heat` changes, the process runs, in zero simulated
+            time, and `alarm` follows. The hardware is a single OR gate, exactly as if you
+            had written `alarm <= smoke or heat;` outside the process.
+
+            From the outside, the whole process is **one concurrent statement**, sitting
+            side by side with ordinary `<=` assignments in the architecture. Only the
+            lines *inside* it run in order. The Section 5 lesson explains the full
+            simulation model; it's worth reading before this section.
         """,
         verilog="`always @(*)` becomes `process(all)`, and `begin ... end` becomes `begin ... end process;`. Inside a process, `<=` is still the signal assignment.",
         task="Compute `a AND b` twice: once as a concurrent assignment (`y_conc`) and once inside a `process(all)` (`y_proc`).",
@@ -28,7 +36,10 @@ PROBLEMS = [
         num=2, name="clocked_process", mode="seq",
         concept="`process(clk)` + `if rising_edge(clk) then`.",
         intro="""
-            A flip-flop is a process that only acts on a clock edge:
+            A **flip-flop** is a one-bit memory: at each **rising edge** of the clock (the
+            instant it goes from `'0'` to `'1'`) it copies its input to its output, and
+            the rest of the time its output holds still. You describe one with a process
+            that wakes on the clock and only acts on its rising edge:
 
             ```vhdl
             process(clk)
@@ -39,8 +50,10 @@ PROBLEMS = [
             end process;
             ```
 
-            `rising_edge(clk)` is true only during the simulation cycle in which `clk` goes
-            from `'0'` to `'1'`. Every signal assigned inside that `if` becomes a register.
+            `rising_edge(clk)` is true only at the instant `clk` goes from `'0'` to `'1'`.
+            **Every signal assigned inside that `if` becomes a flip-flop** (a register),
+            whatever the expression. `y <= a xor b;` inside it means "an XOR gate feeding
+            a flip-flop", so `y` shows `a xor b` as it was at the last rising edge.
         """,
         verilog="`always @(posedge clk) q <= d;` becomes the process above.",
         task="""
@@ -118,7 +131,7 @@ PROBLEMS = [
     ),
     dict(
         num=5, name="priority_encoder",
-        concept="VHDL-2008 matching case `case? ... is` with `'-'` don't-cares. This replaces Verilog's `casez`.",
+        concept="VHDL-2008 matching case `case? ... is`, where `'-'` in a choice matches either bit value.",
         intro="""
             In a normal `case`, `'-'` is just another literal value. The VHDL-2008 **matching
             case**, `case?`, treats `'-'` in a choice as "matches anything":
@@ -148,8 +161,9 @@ PROBLEMS = [
         concept="default assignments at the top of a combinational process, so incomplete branches can't infer latches.",
         intro="""
             In a combinational process, every output must be assigned on every path. If some
-            path skips an output, the process has to *remember* its old value, and synthesis
-            infers a latch.
+            path skips an output, the process has to *remember* its old value for that
+            case. Remembering means storage, so synthesis builds a **latch** (a
+            level-sensitive memory element), which is almost never what you wanted.
 
             The clean fix is to assign defaults first and override them in the branches.
             Within one pass of a process the last assignment wins, so this is safe:
@@ -184,11 +198,13 @@ PROBLEMS = [
     ),
     dict(
         num=7, name="variables_vs_signals", mode="seq",
-        concept="inside a clocked process, a `variable` updates immediately (like blocking `=`) while a `signal` updates at the end of the process (like nonblocking `<=`).",
+        concept="inside a process, a `variable` (`:=`) takes its new value immediately, while a `signal` (`<=`) only changes once the process finishes.",
         intro="""
             A **variable** is declared inside a process and assigned with `:=`. The new value
-            is visible on the very next line. A **signal** assignment `<=` only schedules
-            the new value; the process keeps seeing the old value until it suspends.
+            is visible on the very next line, like a variable in a program. A **signal**
+            assignment `<=` only *schedules* the new value: the process keeps seeing the
+            old value until it finishes running. (The Section 5 lesson walks through
+            this model step by step.)
 
             ```vhdl
             process(clk)
@@ -202,8 +218,10 @@ PROBLEMS = [
             end process;
             ```
 
-            A signal assigned inside a clocked process is a register. Reading it back in the
-            same process gives last cycle's value, which adds one cycle of delay.
+            In a clocked process this has a hardware meaning. A signal assigned there is a
+            flip-flop, so reading it back gives its value from *before* this clock edge:
+            last cycle's value, one cycle of delay. A variable that's written before it's
+            read is just a name for a wire inside this cycle's logic, so it adds no delay.
         """,
         verilog="A variable behaves like a blocking `=`, and a signal like a nonblocking `<=`. Unlike Verilog, the two can't be mixed up, because they are different kinds of object.",
         task="""
@@ -314,8 +332,10 @@ PROBLEMS = [
         num=11, name="last_assignment_wins",
         concept="in a process, only the last signal assignment in a pass takes effect.",
         intro="""
-            A signal can be assigned several times in one pass of a process. Only the last
-            assignment executed counts, because each one just overwrites the scheduled value.
+            A signal can be assigned several times in one run of a process. Each assignment
+            just replaces the value scheduled so far, and the signal only changes when the
+            process finishes, so **the last assignment executed wins**. This is what makes
+            "defaults at the top, overrides below" work.
 
             ```vhdl
             process(all)

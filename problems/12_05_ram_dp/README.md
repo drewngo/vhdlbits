@@ -1,11 +1,17 @@
 # 12.5 ram_dp
 
+*New to these ideas? Start with the [Section 12 lesson](../../lessons/12.md).*
+
 **New concept:** simple dual-port RAM: independent write and read addresses.
 
 A **simple dual-port** RAM has one write port and one read port with separate
 addresses, both on the same clock. This is the building block of FIFOs.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

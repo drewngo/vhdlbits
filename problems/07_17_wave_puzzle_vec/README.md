@@ -1,11 +1,17 @@
 # 7.17 wave_puzzle_vec
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** when there's no formula, the table *is* the design.
 
 Some functions have no simple formula: the trace is the only specification. A
 constant array indexed by the input reproduces it exactly.
 
-**Coming from Verilog:** A `localparam` lookup array; in VHDL, declare an array type and a constant.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+A `localparam` lookup array; in VHDL, declare an array type and a constant.
+
+</details>
 
 ## Task
 

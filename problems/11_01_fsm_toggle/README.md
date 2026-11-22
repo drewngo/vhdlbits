@@ -1,5 +1,7 @@
 # 11.1 fsm_toggle
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** enum state type, two-process FSM.
 
 A finite state machine in VHDL starts with an enumerated state type. The tools
@@ -40,7 +42,11 @@ A single clocked process that does everything is also fine, and often shorter fo
 small machines. Outputs that must be registered (one cycle after the event) come
 naturally from that style.
 
-**Coming from Verilog:** No more `localparam` state codes or `reg [1:0] state`: declare a `type` and let the tools encode it.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+No more `localparam` state codes or `reg [1:0] state`: declare a `type` and let the tools encode it.
+
+</details>
 
 ## Task
 

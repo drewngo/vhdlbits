@@ -1,5 +1,7 @@
 # 4.7 generic_map
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** `generic map`. Generics are VHDL's parameters.
 
 A **generic** is a constant parameter of an entity, set per instance. Generics go in
@@ -14,7 +16,11 @@ u_fifo: entity work.fifo
 Port widths can depend on generics, so the actual you connect must match the width
 the generic implies.
 
-**Coming from Verilog:** `#(.N(4))` becomes `generic map (N => 4)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`#(.N(4))` becomes `generic map (N => 4)`.
+
+</details>
 
 ## Task
 

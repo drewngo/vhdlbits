@@ -1,5 +1,7 @@
 # 13.4 array_of_vectors
 
+*New to these ideas? Start with the [Section 13 lesson](../../lessons/13.md).*
+
 **New concept:** declaring `type word_array is array (natural range <>) of slv(7 downto 0)`.
 
 An **array of vectors** is a 2-D structure: an array whose elements are
@@ -13,7 +15,11 @@ signal taps : word_array(0 to 3);
 taps(2)(15) <= '1';      -- element 2, bit 15
 ```
 
-**Coming from Verilog:** Like a Verilog memory `reg [7:0] b [0:7]`, but it's a real type you can pass to functions.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Like a Verilog memory `reg [7:0] b [0:7]`, but it's a real type you can pass to functions.
+
+</details>
 
 ## Task
 

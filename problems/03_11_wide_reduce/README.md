@@ -1,11 +1,17 @@
 # 3.11 wide_reduce
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** reductions on long vectors.
 
 Unary reductions work on any width, so a 100-input gate is still one line.
 Synthesis builds a tree of smaller gates for you.
 
-**Coming from Verilog:** Same as `&din`, `|din`, `^din`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as `&din`, `|din`, `^din`.
+
+</details>
 
 ## Task
 

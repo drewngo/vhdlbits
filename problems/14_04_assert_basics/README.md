@@ -1,5 +1,7 @@
 # 14.4 assert_basics
 
+*New to these ideas? Start with the [Section 14 lesson](../../lessons/14.md).*
+
 **New concept:** `assert cond report "msg" severity error`.
 
 A self-checking testbench compares the DUT against the expected value and
@@ -30,7 +32,11 @@ it must not report any `error` or `failure`, and once with each of several buggy
 *mutants* of the design, where it must report at least one. Mutants your testbench
 doesn't catch are listed as SURVIVED.
 
-**Coming from Verilog:** SystemVerilog `assert (cond) else $error("msg");` is the closest equivalent.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+SystemVerilog `assert (cond) else $error("msg");` is the closest equivalent.
+
+</details>
 
 ## Task
 

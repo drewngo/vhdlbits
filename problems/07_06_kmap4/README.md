@@ -1,5 +1,7 @@
 # 7.6 kmap4
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** from truth table to minimal logic.
 
 A Karnaugh map arranges a truth table so that adjacent cells differ in one input.
@@ -10,7 +12,11 @@ Minimize by hand first, then write the expression. (Synthesis would minimize a
 truth table for you, but reading K-maps is still a core skill, and a minimal
 expression is easier to review.)
 
-**Coming from Verilog:** Same exercise; just remember VHDL's parentheses rule.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same exercise; just remember VHDL's parentheses rule.
+
+</details>
 
 ## Task
 

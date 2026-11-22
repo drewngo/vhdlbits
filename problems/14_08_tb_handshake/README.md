@@ -1,5 +1,7 @@
 # 14.8 tb_handshake
 
+*New to these ideas? Start with the [Section 14 lesson](../../lessons/14.md).*
+
 **New concept:** testbench procedures for bus transactions.
 
 Bus-level testbenches wrap the signal wiggling in procedures, so the test reads as
@@ -27,7 +29,11 @@ it must not report any `error` or `failure`, and once with each of several buggy
 *mutants* of the design, where it must report at least one. Mutants your testbench
 doesn't catch are listed as SURVIVED.
 
-**Coming from Verilog:** Same as Verilog `task`s that wait on clock edges.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as Verilog `task`s that wait on clock edges.
+
+</details>
 
 ## Task
 

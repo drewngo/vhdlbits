@@ -1,5 +1,7 @@
 # 7.12 kmap_dontcare
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** using don't-cares to simplify.
 
 A **don't-care** is an input combination that never occurs (or whose output nobody
@@ -7,7 +9,11 @@ reads). On a K-map you may treat each one as 0 or 1, whichever makes bigger grou
 
 The grader skips the don't-care inputs, so any choice for them passes.
 
-**Coming from Verilog:** Same exercise.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same exercise.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 9.1 count16
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** an `unsigned` counter signal, `+ 1`, wraparound.
 
 Keep the count in an internal `unsigned` signal, add 1 each clock, and convert to
@@ -13,7 +15,11 @@ ticks <= ticks + 1;           -- inside if rising_edge(clk)
 count_out <= std_logic_vector(ticks);
 ```
 
-**Coming from Verilog:** `q <= q + 1;` works the same once `q` is `unsigned`; on a raw `std_logic_vector` there is no `+`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`q <= q + 1;` works the same once `q` is `unsigned`; on a raw `std_logic_vector` there is no `+`.
+
+</details>
 
 ## Task
 

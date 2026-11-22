@@ -1,5 +1,7 @@
 # 11.3 seq_1011
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** sequence detector with overlap.
 
 A sequence detector has one state per prefix of the pattern matched so far. On a
@@ -7,7 +9,11 @@ mismatch, it doesn't always go back to the start: it goes to the longest suffix 
 what it has seen that is still a prefix of the pattern. That's what allows
 overlapping matches.
 
-**Coming from Verilog:** Same design method.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same design method.
+
+</details>
 
 ## Task
 

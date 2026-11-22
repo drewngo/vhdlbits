@@ -1,5 +1,7 @@
 # 11.13 uart_rx_parity
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** extending a protocol FSM.
 
 Adding a field to a frame means one more state. With **odd** parity, the 8 data
@@ -8,7 +10,11 @@ bits plus the parity bit contain an odd number of 1s.
 The line `rxd` idles at `'1'` and carries one bit per clock (no oversampling): sample
 it once at every rising edge.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

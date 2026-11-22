@@ -1,5 +1,7 @@
 # 3.14 gray_encode
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** shifting by slicing and concatenating.
 
 Shifting a `std_logic_vector` by a constant is easiest with a slice and a fill bit:
@@ -10,7 +12,11 @@ half <= '0' & v(7 downto 1);       -- logical right shift by 1
 
 (Section 6 introduces `shift_right` on `unsigned`.)
 
-**Coming from Verilog:** `b >> 1` on a plain vector becomes `'0' & b(7 downto 1)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`b >> 1` on a plain vector becomes `'0' & b(7 downto 1)`.
+
+</details>
 
 ## Task
 

@@ -1,5 +1,7 @@
 # 7.3 adder4_loop
 
+*New to these ideas? Start with the [Section 7 lesson](../../lessons/07.md).*
+
 **New concept:** ripple carry written as a `for` loop with a variable, no instances.
 
 A loop with a carry variable describes a ripple-carry chain without any
@@ -17,7 +19,11 @@ begin
 end process;
 ```
 
-**Coming from Verilog:** Same as a `for` loop with a blocking carry variable.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as a `for` loop with a blocking carry variable.
+
+</details>
 
 ## Task
 

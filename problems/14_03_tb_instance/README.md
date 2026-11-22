@@ -1,5 +1,7 @@
 # 14.3 tb_instance
 
+*New to these ideas? Start with the [Section 14 lesson](../../lessons/14.md).*
+
 **New concept:** instantiating a DUT and driving it from a clock.
 
 A typical testbench instantiates the design under test (DUT), generates a clock,
@@ -12,7 +14,11 @@ testbench's log. Only the final value at each instant counts, so it doesn't matt
 how many delta cycles your assignments take. Your simulation must end at the same
 time via `std.env.finish`.
 
-**Coming from Verilog:** `@(negedge clk)` becomes `wait until falling_edge(clk);`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`@(negedge clk)` becomes `wait until falling_edge(clk);`.
+
+</details>
 
 ## Task
 

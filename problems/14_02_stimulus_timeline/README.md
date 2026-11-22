@@ -1,5 +1,7 @@
 # 14.2 stimulus_timeline
 
+*New to these ideas? Start with the [Section 14 lesson](../../lessons/14.md).*
+
 **New concept:** a sequential stimulus process.
 
 A stimulus process is a script: assign, wait, assign, wait. Each `wait for` is
@@ -23,7 +25,11 @@ testbench's log. Only the final value at each instant counts, so it doesn't matt
 how many delta cycles your assignments take. Your simulation must end at the same
 time via `std.env.finish`.
 
-**Coming from Verilog:** An `initial` block with `#` delays. Note that `wait for 10 ns` is relative, like `#10`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+An `initial` block with `#` delays. Note that `wait for 10 ns` is relative, like `#10`.
+
+</details>
 
 ## Task
 

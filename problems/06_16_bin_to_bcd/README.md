@@ -1,5 +1,7 @@
 # 6.16 bin_to_bcd
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** the double-dabble algorithm as a loop with a variable.
 
 **Double dabble** converts binary to BCD with shifts and small additions. Keep a
@@ -13,7 +15,11 @@ After the last shift the BCD digits hold the answer. In a combinational process
 this is a `for` loop over a variable, which unrolls into a fixed network of
 small adders.
 
-**Coming from Verilog:** Same as a `for` loop with blocking assignments in `always @(*)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as a `for` loop with blocking assignments in `always @(*)`.
+
+</details>
 
 ## Task
 

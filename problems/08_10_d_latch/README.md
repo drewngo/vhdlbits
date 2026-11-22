@@ -1,5 +1,7 @@
 # 8.10 d_latch
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** what a latch is and why you usually don't want one.
 
 A **latch** is transparent while its enable is high and holds while it's low. In a
@@ -21,7 +23,11 @@ point.
 There's no clock in this problem. The grader changes one input at a time and
 compares after each change.
 
-**Coming from Verilog:** Same as an incomplete `if` in `always @(*)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as an incomplete `if` in `always @(*)`.
+
+</details>
 
 ## Task
 

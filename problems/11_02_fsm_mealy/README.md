@@ -1,12 +1,18 @@
 # 11.2 fsm_mealy
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** Mealy outputs depend on current inputs (checked by the mid-cycle compare).
 
 A **Mealy** output depends on the state *and* the current inputs, so it can change
 in the middle of a clock cycle when an input changes. The grader compares outputs
 right after the inputs change, so a registered (Moore) version fails here.
 
-**Coming from Verilog:** Same as an output computed in `always @(*)` from state and inputs.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as an output computed in `always @(*)` from state and inputs.
+
+</details>
 
 ## Task
 

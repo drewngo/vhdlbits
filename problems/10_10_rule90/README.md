@@ -1,5 +1,7 @@
 # 10.10 rule90
 
+*New to these ideas? Start with the [Section 10 lesson](../../lessons/10.md).*
+
 **New concept:** a 1-D cellular automaton; every cell updates in parallel.
 
 A cellular automaton updates every cell at once from its neighbours. Because a
@@ -10,7 +12,11 @@ update comes for free. Out-of-range neighbours are handled with padding:
 padded := '0' & cells & '0';     -- now padded(i+2) and padded(i) are the neighbours of cells(i)
 ```
 
-**Coming from Verilog:** Same as an XOR of two shifted copies.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as an XOR of two shifted copies.
+
+</details>
 
 ## Task
 

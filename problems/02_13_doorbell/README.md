@@ -1,12 +1,18 @@
 # 2.13 doorbell
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** translating a word problem into logic.
 
 Word problems become logic once you name every condition. Write down, for each
 output, the exact situations in which it is `'1'`, then translate *and*/*or*/*not*
 literally.
 
-**Coming from Verilog:** Nothing new; just `and`/`not` with parentheses.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Nothing new; just `and`/`not` with parentheses.
+
+</details>
 
 ## Task
 

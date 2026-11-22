@@ -1,5 +1,7 @@
 # 9.2 decade
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** wrapping at an arbitrary limit.
 
 To wrap somewhere other than a power of two, compare before incrementing:
@@ -10,7 +12,11 @@ if minute = 59 then minute <= (others => '0'); else minute <= minute + 1; end if
 
 `unsigned = integer` comparisons are defined in `numeric_std`.
 
-**Coming from Verilog:** Same comparison; no casting needed once the signal is `unsigned`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same comparison; no casting needed once the signal is `unsigned`.
+
+</details>
 
 ## Task
 

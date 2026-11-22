@@ -1,5 +1,7 @@
 # 5.9 case_ranges
 
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
 **New concept:** `case` on an integer with ranges (`when 48 to 57 =>`).
 
 `case` choices on an integer can be ranges:
@@ -15,7 +17,11 @@ end case;
 `to_integer(unsigned(...))` comes from `ieee.numeric_std`, which Section 6 covers
 properly. The stub already has `use ieee.numeric_std.all;`.
 
-**Coming from Verilog:** Verilog `case` can't do ranges directly. Here the range is a single choice.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Verilog `case` can't do ranges directly. Here the range is a single choice.
+
+</details>
 
 ## Task
 

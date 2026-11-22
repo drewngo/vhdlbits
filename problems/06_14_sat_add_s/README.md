@@ -1,5 +1,7 @@
 # 6.14 sat_add_s
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** saturating arithmetic.
 
 DSP code often clamps instead of wrapping. One approach: add one bit wider, then
@@ -13,7 +15,11 @@ if wide > 127 then ...
 Comparing a `signed` with an integer literal (`wide > 127`) is defined in
 `numeric_std`.
 
-**Coming from Verilog:** Same technique; widen first so the true sum is representable.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same technique; widen first so the true sum is representable.
+
+</details>
 
 ## Task
 

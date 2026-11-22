@@ -1,11 +1,17 @@
 # 9.10 decade_slowena
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** a counter driven by a slow enable.
 
 Combine 9.2 with an enable: this is the building block of every divider chain,
 driven by a tick like the one from 9.4.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

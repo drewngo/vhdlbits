@@ -134,21 +134,36 @@ PROBLEMS = [
         num=7, name="bit_reverse",
         concept="`for ... generate`, or a loop in a process. VHDL has no built-in reverse operator.",
         intro="""
-            A `for ... generate` replicates concurrent statements. The loop index is a constant
-            in each copy, so it can be used in index arithmetic:
+            A `for ... generate` is a copy machine for hardware. It doesn't run like a
+            loop in a program: before simulation starts, the tool stamps out one copy of
+            the body for each value of `i`, with `i` replaced by that number.
 
             ```vhdl
-            gen_inv: for i in 0 to 3 generate
+            gen_inv: for i in 0 to 3 generate      -- this...
               q(i) <= not d(i);
             end generate gen_inv;
+
+            q(0) <= not d(0);                      -- ...means exactly this
+            q(1) <= not d(1);
+            q(2) <= not d(2);
+            q(3) <= not d(3);
             ```
 
-            Generate statements need a label (`gen_inv:` above).
+            All the copies exist at once, side by side, like any other concurrent
+            statements. Because `i` is a plain number in each copy, you can do arithmetic
+            with it in an index, such as `d(3 - i)`. Generate statements need a label
+            (`gen_inv:` above).
+
+            A good check for any generate: write out the copies for the first and last
+            values of `i` by hand, and see whether they connect the wires you meant.
         """,
         verilog="A Verilog `generate for` with a `genvar` maps directly; VHDL needs no separate genvar declaration.",
         task="Reverse the bit order: `dout(i) = din(7-i)`.",
         ports="din: in slv(7:0); dout: out slv(7:0)",
-        hints=["`dout(i) <= din(7 - i);` inside a labelled `for i in 0 to 7 generate`."],
+        hints=[
+            "Written out by hand, the copy for `i = 0` is `dout(0) <= din(7);` and the copy for `i = 7` is `dout(7) <= din(0);`. What's the pattern in terms of `i`?",
+            "`dout(i) <= din(7 - i);` inside a labelled `for i in 0 to 7 generate`.",
+        ],
     ),
     dict(
         num=8, name="sign_extend",
@@ -176,14 +191,19 @@ PROBLEMS = [
         num=9, name="pattern_fill",
         concept="building a vector by repeated concatenation or a generate loop.",
         intro="""
-            Without a replication operator, short repeats are just written out with `&`, and
-            longer ones use a generate loop over slices:
+            VHDL has no "repeat this pattern N times" operator. Short repeats are just
+            written out with `&`. Longer ones use a generate where each copy drives one
+            *slice* of the output, with the slice's bounds computed from `i`:
 
             ```vhdl
             g: for i in 0 to 7 generate
               wide(2*i+1 downto 2*i) <= pair;
             end generate g;
             ```
+
+            Copy `i = 0` drives bits `1 downto 0`, copy `i = 1` drives `3 downto 2`, and
+            so on up to `i = 7`, which drives `15 downto 14`. Together the copies cover all
+            16 bits exactly once.
         """,
         verilog="`{4{pat}}` has no direct equivalent.",
         task="`dout` is the 4-bit input `pat` repeated four times.",
@@ -223,9 +243,11 @@ PROBLEMS = [
         num=12, name="neighbor_xor",
         concept="index arithmetic with wraparound in a generate loop.",
         intro="""
-            Generate indices are integers, so the usual integer operators work: `+`, `-`, `*`,
-            `mod`, `rem`. `mod` always returns a result with the sign of the divisor, which
-            makes it the right choice for wraparound:
+            Generate indices are integers, so the usual integer operators work: `+`, `-`,
+            `*`, and `mod` (the remainder after division). `mod` is the tool for
+            wraparound: `(i + 1) mod 8` equals `i + 1` for `i` from 0 to 6, and wraps to
+            `0` when `i = 7`. Without it, the last copy would index a bit that doesn't
+            exist.
 
             ```vhdl
             g: for i in 0 to 7 generate
@@ -271,24 +293,31 @@ PROBLEMS = [
         num=15, name="gray_decode",
         concept="an inherently serial dependency expressed in a loop.",
         intro="""
-            Some outputs depend on the *previous output bit*, not just on inputs. A `for` loop
-            inside a combinational process with a **variable** handles that: variables update
-            immediately, so each iteration sees the previous one's result.
+            So far every output bit could be written down on its own. Here each bit
+            depends on the bit computed just before it, which makes a step-by-step recipe
+            the clearest description. That's what a **process** is for. The Section 3
+            lesson introduces it, and Section 5 covers it fully.
 
             ```vhdl
-            process(all)
-              variable acc : std_logic;
+            process(all)                       -- re-run whenever any input changes
+              variable acc : std_logic;        -- a scratch value, private to the process
             begin
-              acc := '0';
-              for i in v'high downto 0 loop
-                acc := acc or v(i);
-                seen(i) <= acc;          -- '1' from the highest set bit downward
+              acc := '0';                      -- := updates a variable immediately
+              for i in v'high downto 0 loop    -- steps run top to bottom, in zero time
+                acc := acc or v(i);            -- uses the previous step's acc
+                seen(i) <= acc;                -- '1' from the highest set bit downward
               end loop;
             end process;
             ```
 
-            Section 5 covers processes properly; for now, `process(all)` means "re-run whenever
-            any input changes" and the loop unrolls into a chain of gates.
+            Inside a process, lines run in order like a recipe, and a **variable**
+            (assigned with `:=`) takes its new value at once, so each step sees the
+            previous step's result. The loop still describes hardware: the tool unrolls it
+            into one OR gate per bit, chained together, and `acc` is just the name of the
+            wire between one gate and the next. Nothing is stored.
+
+            For this problem, the same shape works with a different operation in the
+            chain, and the variable holding the running binary bit.
         """,
         verilog="It's like an `always @(*)` with a blocking-assignment loop.",
         task="""

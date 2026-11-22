@@ -1,5 +1,7 @@
 # 6.15 divmod10
 
+*New to these ideas? Start with the [Section 6 lesson](../../lessons/06.md).*
+
 **New concept:** `/` and `mod` by a constant are synthesizable; by a variable they generally are not.
 
 `numeric_std` defines `/`, `mod` and `rem` for `unsigned`. Synthesis tools turn
@@ -11,7 +13,11 @@ to infer combinationally (see 15.11).
 tens_digit <= resize(value / 10, 4);
 ```
 
-**Coming from Verilog:** Same rule as Verilog synthesis: constant divisors only.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same rule as Verilog synthesis: constant divisors only.
+
+</details>
 
 ## Task
 

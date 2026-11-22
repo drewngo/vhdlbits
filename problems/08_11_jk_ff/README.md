@@ -1,5 +1,7 @@
 # 8.11 jk_ff
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** a flip-flop with a feedback-dependent next state, and signal initial values.
 
 A signal declaration can give an **initial value**:
@@ -16,7 +18,11 @@ Because an `out` port is readable in VHDL-2008, you *could* use `q` directly, bu
 a port can't have its own initial value here, so the stub gives you an internal
 signal that starts at `'0'`.
 
-**Coming from Verilog:** `reg q = 0;` is the same idea.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`reg q = 0;` is the same idea.
+
+</details>
 
 ## Task
 

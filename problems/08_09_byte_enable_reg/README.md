@@ -1,5 +1,7 @@
 # 8.9 byte_enable_reg
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** partial updates of a register; active-low reset.
 
 Slices of a register can be updated independently: a slice assignment only
@@ -11,7 +13,11 @@ if wr_hi = '1' then word(15 downto 8) <= din(15 downto 8); end if;
 
 Active-low signals conventionally end in `_n` or `n`; test them against `'0'`.
 
-**Coming from Verilog:** `if (!resetn)` becomes `if resetn = '0' then`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`if (!resetn)` becomes `if resetn = '0' then`.
+
+</details>
 
 ## Task
 

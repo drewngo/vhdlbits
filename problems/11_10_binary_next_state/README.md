@@ -1,11 +1,17 @@
 # 11.10 binary_next_state
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** the same machine with binary encoding.
 
 With a binary encoding the next-state logic is a lookup on the state code and the
 input. A `case` on the state code is the direct translation.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

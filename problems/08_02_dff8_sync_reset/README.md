@@ -1,5 +1,7 @@
 # 8.2 dff8_sync_reset
 
+*New to these ideas? Start with the [Section 8 lesson](../../lessons/08.md).*
+
 **New concept:** synchronous reset, checked inside `rising_edge`.
 
 A **synchronous** reset only acts on a clock edge, so it goes *inside* the
@@ -17,7 +19,11 @@ end if;
 
 The sensitivity list stays `process(clk)`: nothing happens between edges.
 
-**Coming from Verilog:** `always @(posedge clk) if (reset) q <= 0; else q <= d;`
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`always @(posedge clk) if (reset) q <= 0; else q <= d;`
+
+</details>
 
 ## Task
 

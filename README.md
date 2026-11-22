@@ -1,8 +1,10 @@
 # VHDLBits
 
-220 small VHDL-2008 problems for people who already know Verilog, from one-line
-assignments up to FSMs, testbenches, and a few bigger builds. Each problem introduces one
-idea. Your design is checked automatically by simulating it against a reference design.
+220 small VHDL-2008 problems, from one-line assignments up to FSMs, testbenches, and a
+few bigger builds. Each section opens with a lesson that teaches its ideas from scratch, so
+no Verilog or other HDL background is needed; if you do know Verilog, every page has a
+short "Coming from Verilog?" note. Each problem introduces one idea. Your design is checked
+automatically by simulating it against a reference design.
 
 **Try it at <https://vhdl.drewngo.com>.** No account needed; your code and progress are
 kept in your browser.
@@ -70,6 +72,7 @@ recent samples in a ring buffer and writes only that window, so it costs almost 
 
 | path | what it is |
 |---|---|
+| `lessons/` | one lesson per section (`01.md` … `16.md`), shown on the site as N.0 before the section's problems |
 | `problems/` | one folder per problem: the statement (`README.md`), diagram, starter code and grader settings |
 | `solutions/` | the reference answers (spoilers), which the grader compares you against |
 | `check.py` | the grader: builds a testbench around your design and the reference, with GHDL |

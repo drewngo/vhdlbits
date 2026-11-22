@@ -3,17 +3,20 @@ SECTION = 2
 PROBLEMS = [
     dict(
         num=1, name="wire",
-        concept="`<=` is the concurrent assignment; there is no `assign`.",
+        concept="`<=` connects a signal to a value: a permanent wire, not a one-time copy.",
         intro="""
-            A concurrent signal assignment in the architecture body is a permanent connection.
-            Whenever the right-hand side changes, the left-hand side updates.
+            A signal assignment in the architecture body is a permanent connection, like a
+            wire on a circuit board. It isn't executed once: whenever the right-hand side
+            changes, the left-hand side follows.
 
             ```vhdl
             led_green <= sensor_ok;
             ```
 
-            Output ports can be assigned but (before VHDL-2008) not read. In VHDL-2008 you
-            may read an `out` port inside the architecture, which GHDL with `--std=08` allows.
+            The arrow points from the source to the destination: `y <= a` means "`y` is
+            driven by `a`". You can drive an `out` port and read an `in` port. (VHDL-2008,
+            which this site uses, also lets you read back an `out` port inside the
+            architecture; older VHDL didn't.)
         """,
         verilog="`assign y = a;` becomes `y <= a;`. There is no `assign` keyword. In VHDL `=` is only ever a comparison; variables (Section 5) are assigned with `:=`.",
         task="Connect input `a` straight to output `y`.",
@@ -89,9 +92,10 @@ PROBLEMS = [
         num=6, name="xnorgate",
         concept="`and`, `or`, and `xor` all have equal precedence, so mixed expressions need parentheses (`a and b or c` is a compile error).",
         intro="""
-            In Verilog `&` binds tighter than `|`. VHDL gives all binary logical operators the
-            **same** precedence and refuses to guess, so mixing them without parentheses fails
-            to compile:
+            In algebra, AND binds tighter than OR, so `a·b + c` means `(a·b) + c`. VHDL
+            doesn't follow that convention: all the binary logical operators have the
+            **same** precedence, and VHDL refuses to guess, so mixing them without
+            parentheses fails to compile:
 
             ```vhdl
             -- f <= a and b or c;      -- error
@@ -294,8 +298,8 @@ PROBLEMS = [
         task="""
             `y = a` when `en = '1'`, otherwise `'Z'`. The grader compares `'Z'` exactly.
 
-            Use a conditional assignment, which you'll meet properly in Section 5:
-            `target <= value1 when condition else value2;`
+            Use a conditional assignment, `target <= value1 when condition else value2;`.
+            The Section 2 lesson explains it, and Section 5 shows more ways to make choices.
         """,
         ports="a, en: in sl; y: out sl",
         hints=["`y <= a when en = '1' else 'Z';`"],

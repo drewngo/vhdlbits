@@ -1,5 +1,7 @@
 # 13.7 generic_package
 
+*New to these ideas? Start with the [Section 13 lesson](../../lessons/13.md).*
+
 **New concept:** a package with a `generic` clause, instantiated for different widths.
 
 VHDL-2008 packages can have generics. The generic package is a template; a
@@ -23,7 +25,11 @@ Items from an instance are reached with a selected name (`fifo16.ADDR_BITS`).
 This problem has more than one file you edit. The grader compiles every listed file,
 packages (`*_pkg.vhd`) first, then `top_module.vhd`.
 
-**Coming from Verilog:** No Verilog equivalent. SystemVerilog parameterized classes are the nearest idea.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+No Verilog equivalent. SystemVerilog parameterized classes are the nearest idea.
+
+</details>
 
 ## Task
 

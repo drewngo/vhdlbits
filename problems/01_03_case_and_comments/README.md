@@ -1,5 +1,7 @@
 # 1.3 case_and_comments
 
+*New to these ideas? Start with the [Section 1 lesson](../../lessons/01.md).*
+
 **New concept:** VHDL is case-insensitive, comments start with `--`, and a statement ends with `;`.
 
 `SIGNAL`, `Signal` and `signal` are the same keyword, and `Data_In` and `DATA_IN`
@@ -17,7 +19,11 @@ The stub below deliberately mixes casing. It still compiles: case only
 matters inside character and string literals, where `'1'` and `"0Z"` mean
 exactly what they say (and `'z'` is not the same character as `'Z'`).
 
-**Coming from Verilog:** Verilog identifiers are case-sensitive, so `clk` and `CLK` are different nets. In VHDL they are the same name, and declaring both is a redeclaration error.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Verilog identifiers are case-sensitive, so `clk` and `CLK` are different nets. In VHDL they are the same name, and declaring both is a redeclaration error.
+
+</details>
 
 ## Task
 

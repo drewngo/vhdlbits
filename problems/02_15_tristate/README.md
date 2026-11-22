@@ -1,5 +1,7 @@
 # 2.15 tristate
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** the nine `std_logic` values; `'Z'` (high-impedance) as a driven value.
 
 `std_logic` is not a two-valued bit. It has nine values:
@@ -27,14 +29,18 @@ never assigned.
 Inside FPGAs there are no internal tri-state buffers; synthesis turns internal
 `'Z'` logic into muxes. Real `'Z'` only exists at I/O pins.
 
-**Coming from Verilog:** `1'bz` is `'Z'` (uppercase; `'z'` is a different, invalid character literal for `std_logic`). The `? :` form becomes `when ... else`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`1'bz` is `'Z'` (uppercase; `'z'` is a different, invalid character literal for `std_logic`). The `? :` form becomes `when ... else`.
+
+</details>
 
 ## Task
 
 `y = a` when `en = '1'`, otherwise `'Z'`. The grader compares `'Z'` exactly.
 
-Use a conditional assignment, which you'll meet properly in Section 5:
-`target <= value1 when condition else value2;`
+Use a conditional assignment, `target <= value1 when condition else value2;`.
+The Section 2 lesson explains it, and Section 5 shows more ways to make choices.
 
 ![tri-state buffer: y = a when en = 1, otherwise Z](diagram.svg)
 

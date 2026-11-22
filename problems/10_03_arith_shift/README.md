@@ -1,11 +1,17 @@
 # 10.3 arith_shift
 
+*New to these ideas? Start with the [Section 10 lesson](../../lessons/10.md).*
+
 **New concept:** `shift_right` on `signed` replicates the sign bit.
 
 `shift_right(signed(x), n)` fills from the left with copies of the sign bit, which
 divides by 2ⁿ rounding toward −∞. On `unsigned` it fills with zeros.
 
-**Coming from Verilog:** `>>>` on a `signed` reg is `shift_right` on `signed`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`>>>` on a `signed` reg is `shift_right` on `signed`.
+
+</details>
 
 ## Task
 

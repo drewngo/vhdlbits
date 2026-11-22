@@ -1,5 +1,7 @@
 # 13.2 package_function
 
+*New to these ideas? Start with the [Section 13 lesson](../../lessons/13.md).*
+
 **New concept:** package declaration vs. package body.
 
 A package that contains subprograms has two parts. The **declaration** lists what
@@ -25,7 +27,11 @@ Changing only the body doesn't force users of the package to recompile.
 This problem has more than one file you edit. The grader compiles every listed file,
 packages (`*_pkg.vhd`) first, then `top_module.vhd`.
 
-**Coming from Verilog:** Like a SystemVerilog `package` with functions, split into interface and implementation.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Like a SystemVerilog `package` with functions, split into interface and implementation.
+
+</details>
 
 ## Task
 

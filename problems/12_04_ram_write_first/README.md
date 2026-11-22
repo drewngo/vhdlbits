@@ -1,5 +1,7 @@
 # 12.4 ram_write_first
 
+*New to these ideas? Start with the [Section 12 lesson](../../lessons/12.md).*
+
 **New concept:** write-first read-during-write behavior.
 
 Block RAMs can be configured to return the *new* data during a write
@@ -17,7 +19,11 @@ end if;
 (A shared `variable` for the RAM would also produce write-first behavior, but
 shared variables in RTL are best avoided.)
 
-**Coming from Verilog:** Same idea; nonblocking assignments alone give read-first.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same idea; nonblocking assignments alone give read-first.
+
+</details>
 
 ## Task
 

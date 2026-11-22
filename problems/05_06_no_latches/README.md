@@ -1,10 +1,13 @@
 # 5.6 no_latches
 
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
 **New concept:** default assignments at the top of a combinational process, so incomplete branches can't infer latches.
 
 In a combinational process, every output must be assigned on every path. If some
-path skips an output, the process has to *remember* its old value, and synthesis
-infers a latch.
+path skips an output, the process has to *remember* its old value for that
+case. Remembering means storage, so synthesis builds a **latch** (a
+level-sensitive memory element), which is almost never what you wanted.
 
 The clean fix is to assign defaults first and override them in the branches.
 Within one pass of a process the last assignment wins, so this is safe:
@@ -20,7 +23,11 @@ begin
 end process;
 ```
 
-**Coming from Verilog:** Same rule as `always @(*)`: assign everything on every path. Defaults at the top are the usual idiom in both languages.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same rule as `always @(*)`: assign everything on every path. Defaults at the top are the usual idiom in both languages.
+
+</details>
 
 ## Task
 

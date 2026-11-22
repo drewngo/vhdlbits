@@ -1,5 +1,7 @@
 # 15.10 mult_seq
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** shift-and-add multiplication.
 
 The hardware version of long multiplication: for each bit of the multiplier, add
@@ -12,7 +14,11 @@ cycle only. The result outputs hold their value until the next completion. `star
 ignored while `busy = '1'` (it is accepted again in the `done` cycle). Active-high
 synchronous `reset` → idle, results 0, `done = '0'`.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

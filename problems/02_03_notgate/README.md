@@ -1,5 +1,7 @@
 # 2.3 notgate
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** `not` is a keyword operator.
 
 VHDL's logical operators are keywords: `not`, `and`, `or`, `nand`, `nor`, `xor`,
@@ -9,7 +11,11 @@ VHDL's logical operators are keywords: `not`, `and`, `or`, `nand`, `nor`, `xor`,
 led_n <= not led;
 ```
 
-**Coming from Verilog:** `~a` and `!a` are both `not a`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`~a` and `!a` are both `not a`.
+
+</details>
 
 ## Task
 

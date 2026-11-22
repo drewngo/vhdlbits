@@ -1,9 +1,13 @@
 # 5.11 last_assignment_wins
 
+*New to these ideas? Start with the [Section 5 lesson](../../lessons/05.md).*
+
 **New concept:** in a process, only the last signal assignment in a pass takes effect.
 
-A signal can be assigned several times in one pass of a process. Only the last
-assignment executed counts, because each one just overwrites the scheduled value.
+A signal can be assigned several times in one run of a process. Each assignment
+just replaces the value scheduled so far, and the signal only changes when the
+process finishes, so **the last assignment executed wins**. This is what makes
+"defaults at the top, overrides below" work.
 
 ```vhdl
 process(all)
@@ -13,7 +17,11 @@ begin
 end process;
 ```
 
-**Coming from Verilog:** Same as several nonblocking assignments to one reg in an `always` block.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as several nonblocking assignments to one reg in an `always` block.
+
+</details>
 
 ## Task
 

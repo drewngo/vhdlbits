@@ -1,5 +1,7 @@
 # 2.9 all_gates
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** many outputs from the same two inputs.
 
 Each output is its own concurrent statement. This is a good moment to get used to
@@ -9,7 +11,11 @@ Each output is its own concurrent statement. This is a good moment to get used t
 differ <= p xor q;
 ```
 
-**Coming from Verilog:** `a & ~b` becomes `a and not b`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`a & ~b` becomes `a and not b`.
+
+</details>
 
 ## Task
 

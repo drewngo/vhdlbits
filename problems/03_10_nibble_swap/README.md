@@ -1,5 +1,7 @@
 # 3.10 nibble_swap
 
+*New to these ideas? Start with the [Section 3 lesson](../../lessons/03.md).*
+
 **New concept:** concatenating two slices of the same vector.
 
 Slices of one signal can be reordered in a single concatenation:
@@ -8,7 +10,11 @@ Slices of one signal can be reordered in a single concatenation:
 rotated <= v(0) & v(7 downto 1);   -- rotate right by one
 ```
 
-**Coming from Verilog:** `{din[3:0], din[7:4]}` becomes `din(3 downto 0) & din(7 downto 4)`.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`{din[3:0], din[7:4]}` becomes `din(3 downto 0) & din(7 downto 4)`.
+
+</details>
 
 ## Task
 

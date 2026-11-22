@@ -1,5 +1,7 @@
 # 2.2 fanout
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** several concurrent statements; their order doesn't matter.
 
 The statements in an architecture body are not executed top to bottom. Each one is
@@ -11,7 +13,11 @@ z <= x;     -- these two lines describe the same circuit
 w <= z;     -- in either order
 ```
 
-**Coming from Verilog:** Same as several `assign`s: order is irrelevant.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as several `assign`s: order is irrelevant.
+
+</details>
 
 ## Task
 

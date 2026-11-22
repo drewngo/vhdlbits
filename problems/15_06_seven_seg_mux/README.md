@@ -1,12 +1,18 @@
 # 15.6 seven_seg_mux
 
+*New to these ideas? Start with the [Section 15 lesson](../../lessons/15.md).*
+
 **New concept:** time-multiplexed display (like the Nexys A7's 8-digit display).
 
 Multi-digit 7-segment displays share the segment lines between digits. The design
 enables one digit at a time (active-low anodes) and shows that digit's pattern,
 cycling fast enough that the eye sees all digits lit at once.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

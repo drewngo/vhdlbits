@@ -1,5 +1,7 @@
 # 2.4 andgate
 
+*New to these ideas? Start with the [Section 2 lesson](../../lessons/02.md).*
+
 **New concept:** binary operators on `std_logic`.
 
 ```vhdl
@@ -9,7 +11,11 @@ both_ready <= rx_ready and tx_ready;
 `std_logic` has nine values, not two. `and` handles all of them sensibly:
 `'0' and 'X'` is `'0'`, while `'1' and 'X'` is `'X'`.
 
-**Coming from Verilog:** `a & b` is `a and b`. In VHDL `&` means concatenation.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+`a & b` is `a and b`. In VHDL `&` means concatenation.
+
+</details>
 
 ## Task
 

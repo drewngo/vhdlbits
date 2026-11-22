@@ -1,5 +1,7 @@
 # 4.12 bcd_ripple4
 
+*New to these ideas? Start with the [Section 4 lesson](../../lessons/04.md).*
+
 **New concept:** generating a chain of a provided multi-bit cell.
 
 BCD (binary-coded decimal) stores one decimal digit per 4-bit nibble, so
@@ -9,7 +11,11 @@ decimal carry from each digit to the next.
 Slices with computed bounds work in generate loops:
 `v(4*i + 3 downto 4*i)` is nibble `i`.
 
-**Coming from Verilog:** Same as part-selects `v[4*i +: 4]` in a generate loop.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same as part-selects `v[4*i +: 4]` in a generate loop.
+
+</details>
 
 ## Task
 

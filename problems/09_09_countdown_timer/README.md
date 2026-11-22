@@ -1,11 +1,17 @@
 # 9.9 countdown_timer
 
+*New to these ideas? Start with the [Section 9 lesson](../../lessons/09.md).*
+
 **New concept:** load + count down + done flag.
 
 A down-counter with a parallel load is the core of most timers: load the duration,
 count down, raise a flag at zero.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

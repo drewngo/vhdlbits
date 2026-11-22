@@ -1,12 +1,18 @@
 # 11.12 header_packet
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** byte-stream framing.
 
 Many byte protocols mark the start of a packet with a header byte. The FSM hunts
 for the header, then counts payload bytes regardless of their value: a payload
 byte that happens to equal the header is still payload.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 

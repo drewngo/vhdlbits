@@ -1,5 +1,7 @@
 # 13.3 record_signal
 
+*New to these ideas? Start with the [Section 13 lesson](../../lessons/13.md).*
+
 **New concept:** `record` types for grouping pipeline fields.
 
 A **record** groups fields of different types into one object. A pipeline stage
@@ -26,7 +28,11 @@ design records are everywhere.
 This problem has more than one file you edit. The grader compiles every listed file,
 packages (`*_pkg.vhd`) first, then `top_module.vhd`.
 
-**Coming from Verilog:** SystemVerilog `struct packed` is the closest equivalent; plain Verilog has nothing like it.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+SystemVerilog `struct packed` is the closest equivalent; plain Verilog has nothing like it.
+
+</details>
 
 ## Task
 

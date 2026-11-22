@@ -1,12 +1,18 @@
 # 11.5 walker_fall
 
+*New to these ideas? Start with the [Section 11 lesson](../../lessons/11.md).*
+
 **New concept:** adding states without breaking existing behavior.
 
 Extending an FSM usually means adding states rather than flags. Here the walker
 needs to remember which way it was going while it falls, which is two new states,
 not one.
 
-**Coming from Verilog:** Same.
+<details class="verilog"><summary>Coming from Verilog?</summary>
+
+Same.
+
+</details>
 
 ## Task
 
