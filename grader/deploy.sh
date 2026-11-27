@@ -3,8 +3,10 @@
 #   ./grader/deploy.sh setup        one-time: APIs, image repo, no-permission service account,
 #                                   a VPC with no internet route for the service's egress
 #   ./grader/deploy.sh              build and deploy
-#   ./grader/deploy.sh killswitch   one-time, after the first deploy: $1 budget (BUDGET=n to
-#                                   change) that makes the grader internal-only when reached
+#   ./grader/deploy.sh killswitch   after the first deploy (and again after adding a grader to the
+#                                   project): $1 budget (BUDGET=n to change) that makes every grader
+#                                   in KILL_SERVICES (default: this one and aniky-grader)
+#                                   internal-only when reached
 #   SELFTEST="1 14 16" ./grader/deploy.sh   also run check.py --selftest on those sections in
 #                                   the image first (SELFTEST=all for every section)
 # Uses the gcloud project from `gcloud config set project ...`.
@@ -60,14 +62,22 @@ if [ "${1:-}" = killswitch ]; then
   gcloud iam service-accounts describe "$KS" >/dev/null 2>&1 ||
     gcloud iam service-accounts create killswitch --display-name "VHDLBits budget kill switch"
   # Just enough to change the grader's settings (updating it needs to act as its account).
-  gcloud run services add-iam-policy-binding "$SERVICE" --region "$REGION" \
-    --member "serviceAccount:$KS" --role roles/run.developer >/dev/null
+  # Every grader in this project is locked together (aniky's grader shares the project).
+  KILL_SERVICES=${KILL_SERVICES:-$SERVICE aniky-grader}
+  TARGETS=()
+  for svc in $KILL_SERVICES; do
+    gcloud run services describe "$svc" --region "$REGION" >/dev/null 2>&1 || continue
+    gcloud run services add-iam-policy-binding "$svc" --region "$REGION" \
+      --member "serviceAccount:$KS" --role roles/run.developer >/dev/null
+    TARGETS+=("projects/$PROJECT/locations/$REGION/services/$svc")
+  done
+  TARGET_LIST=$(IFS=,; echo "${TARGETS[*]}")
   gcloud iam service-accounts add-iam-policy-binding "$SA" \
     --member "serviceAccount:$KS" --role roles/iam.serviceAccountUser >/dev/null
   gcloud functions deploy vhdlbits-killswitch --gen2 --region "$REGION" --runtime python312 \
     --source grader/killswitch --entry-point on_budget --trigger-topic budget \
     --service-account "$KS" --max-instances 1 --memory 256Mi \
-    --set-env-vars "GRADER_SERVICE=projects/$PROJECT/locations/$REGION/services/$SERVICE"
+    --set-env-vars "^;^GRADER_SERVICE=$TARGET_LIST"
   # The budget's Pub/Sub trigger calls the function as the same account.
   gcloud run services add-iam-policy-binding vhdlbits-killswitch --region "$REGION" \
     --member "serviceAccount:$KS" --role roles/run.invoker >/dev/null
